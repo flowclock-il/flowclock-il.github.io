@@ -131,7 +131,6 @@
     box-shadow: inset 0 2px 6px rgba(0,0,0,.10);
     direction: ltr;
   }
-  .screen.flash { background: var(--flash); }
   .digits {
     font-family: "Assistant", sans-serif; font-weight: 700;
     font-size: clamp(56px, 16vw, 78px); letter-spacing: .02em;
@@ -229,9 +228,9 @@
       <span>Flow Clock</span>
     </a>
     <nav class="links" aria-label="ניווט">
+      <a href="#price" data-i18n="nav_price"></a>
       <a href="#how" data-i18n="nav_how"></a>
       <a href="#who" data-i18n="nav_who"></a>
-      <a href="#price" data-i18n="nav_price"></a>
       <a href="#faq" data-i18n="nav_faq"></a>
     </nav>
     <div class="spacer"></div>
@@ -289,7 +288,27 @@
     </div>
   </section>
 
-  <section class="block" id="how">
+  <section class="block" id="price">
+    <div class="wrap">
+      <div class="card price-card">
+        <h2 data-i18n="price_title"></h2>
+        <p class="amount"><s class="old" id="oldPrice"></s><span class="now" id="priceAmount"></span></p>
+        <p class="per" data-i18n="price_per"></p>
+        <ul class="incl">
+          <li data-i18n="inc1"></li><li data-i18n="inc2"></li><li data-i18n="inc3"></li><li data-i18n="inc4"></li>
+        </ul>
+        <div>
+          <a class="btn btn-wa wa-link" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
+            <span data-i18n="cta_order"></span>
+          </a>
+        </div>
+        <p class="small" data-i18n="price_multi"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="how">
     <div class="wrap">
       <div class="sec-head">
         <h2 data-i18n="how_title"></h2>
@@ -304,7 +323,7 @@
     </div>
   </section>
 
-  <section class="block alt">
+  <section class="block">
     <div class="wrap">
       <div class="sec-head"><h2 data-i18n="feat_title"></h2></div>
       <div class="grid2">
@@ -328,7 +347,7 @@
     </div>
   </section>
 
-  <section class="block" id="who">
+  <section class="block alt" id="who">
     <div class="wrap">
       <div class="sec-head"><h2 data-i18n="who_title"></h2></div>
       <ul class="chips">
@@ -339,26 +358,6 @@
       <div class="card gift">
         <svg class="feat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8c-2-4-6-4-6-1.5S10 8 12 8Zm0 0c2-4 6-4 6-1.5S14 8 12 8Z"/></svg>
         <div><h3 data-i18n="gift_t"></h3><p data-i18n="gift_p"></p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block alt" id="price">
-    <div class="wrap">
-      <div class="card price-card">
-        <h2 data-i18n="price_title"></h2>
-        <p class="amount"><s class="old" id="oldPrice"></s><span class="now" id="priceAmount"></span></p>
-        <p class="per" data-i18n="price_per"></p>
-        <ul class="incl">
-          <li data-i18n="inc1"></li><li data-i18n="inc2"></li><li data-i18n="inc3"></li><li data-i18n="inc4"></li>
-        </ul>
-        <div>
-          <a class="btn btn-wa wa-link" href="#" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
-            <span data-i18n="cta_order"></span>
-          </a>
-        </div>
-        <p class="small" data-i18n="price_multi"></p>
       </div>
     </div>
   </section>
@@ -432,7 +431,7 @@
       hero_lead: 'Flow Clock הוא שעון קטן שהמסך שלו נשאר ריק רוב הטיפול, ומציג את השעה רק בדקות האחרונות. <strong>לכל מי שסובלת משעון מול העיניים שמפריע במהלך הטיפול – מצאנו פתרון.</strong>',
       hero_price: 'מחיר השקה: <s>{old}</s> <b>{price}</b>',
       demo_min: 'דקה {m} בטיפול', demo_blank: 'המסך ריק', demo_on: 'השעה מופיעה',
-      demo_label: 'הדגמה: המסך ריק עד 14:45, מהבהב כמה פעמים, ואז מציג את השעה עד סוף השעה.',
+      demo_label: 'הדגמה: המסך ריק עד 14:45, ואז מציג את השעה עד סוף השעה.',
       demo_after: 'ועכשיו תוכלי להיות ב-<span lang="en">FLOW</span> בטיפול.<br>בלי לחשוב על הזמן, עד שזה הזמן לסיים.',
       prob_title: 'מבט אל השעון לא עובר בשקט',
       prob_sub: 'כל מטפלת מכירה את זה: צריך לדעת מה השעה, אבל לא רוצים שהזמן ייכנס לחדר.',
@@ -441,14 +440,14 @@
       prob3_t: 'ובכל זאת צריך לסיים בזמן', prob3_p: 'כשהטיפולים צמודים זה לזה, צריך לדעת מתי מתקרבים לסוף, בלי לחשב ובלי לנחש.',
       how_title: 'איך זה עובד', how_sub: 'הגדרה חד־פעמית של חצי דקה, ומשם השעון עושה את השאר בכל טיפול.',
       how1_t: 'מגיע מוכן', how1_p: 'השעון מגיע מכוון לשעה הנכונה. כדי לקבוע מתי הטיפולים מתחילים, לוחצים לחיצה ארוכה אחת על הכפתור בתחילת טיפול, ומשם השעון סופר מאותה דקה בכל שעה.',
-      how2_t: 'רוצה לשנות? בקלות', how2_p: 'את דקת ההתחלה ואת משך הזמן שהמסך נשאר ריק אפשר לשנות מהטלפון או מהמחשב, בלי להוריד אפליקציה. ההגדרה נשמרת בשעון. (לא נתמך באייפון.)',
-      how3_t: 'השעה מופיעה לקראת הסוף', how3_p: 'כשמגיע הזמן, המסך מהבהב כמה פעמים והשעה מופיעה עד סוף השעה. אחר כך המסך מתרוקן לקראת הטיפול הבא.',
+      how2_t: 'רוצה לשנות? בקלות', how2_p: 'את דקת ההתחלה ואת משך הזמן שהמסך נשאר ריק אפשר לשנות מהטלפון או מהמחשב, כולל Mac, בלי להוריד אפליקציה. ההגדרה נשמרת בשעון. (לא נתמך באייפון.)',
+      how3_t: 'השעה מופיעה לקראת הסוף', how3_p: 'כשמגיע הזמן, השעה מופיעה בשקט ונשארת עד סוף השעה. אחר כך המסך מתרוקן לקראת הטיפול הבא.',
       how_note: 'צריכה להציץ באמצע? לחיצה קצרה על הכפתור מציגה את השעה לכמה שניות.',
       feat_title: 'פשוט. יעיל. בלי התעסקות.',
       f1_t: 'מוכן מהקופסה', f1_p: 'מגיע מכוון. הגדרה חד־פעמית של חצי דקה, בלי אפליקציה ובלי התעסקויות מיותרות.',
       f2_t: 'בלי תחזוקה שוטפת', f2_p: 'מסונכרן מראש עם המעבר לשעון קיץ ולשעון חורף. אין מה לכוון ואין מה לזכור.',
       f3_t: 'שקט לגמרי', f3_p: 'בלי צלצול, בלי רטט ובלי התראות. רק מסך שמשתנה בשקט.',
-      f4_t: 'נבנה להחזיק שנים', f4_p: 'קטן, אלחוטי ועובד על סוללה. מניחה על המדף ושוכחת ממנו.',
+      f4_t: 'נבנה להחזיק שנים', f4_p: 'קטן ואלחוטי, והסוללה מחזיקה לפחות שלוש שנים. מניחה על המדף ושוכחת ממנו.',
       who_title: 'למי זה מתאים',
       who1: 'פסיכולוגיות ופסיכותרפיסטיות', who2: 'עובדות סוציאליות קליניות', who3: 'מטפלות באמנות, בתנועה ובדרמה',
       who4: 'מטפלות זוגיות ומשפחתיות', who5: 'קליניקות משותפות וחדרים להשכרה', who6: 'מדריכות',
@@ -462,7 +461,7 @@
       q2: 'מכשירים מתאימים', a2: 'השעון עצמו לא צריך שום מכשיר: הוא מגיע מוכן, ואת דקת ההתחלה קובעים בלחיצה על הכפתור. כדי לשנות הגדרות נוספות אפשר להשתמש בכרום או באדג׳ במחשב (Windows או Mac) או בטלפון אנדרואיד, בלי להוריד אפליקציה. באייפון זה עדיין לא נתמך.',
       q3: 'מה אם שעות הטיפולים שלי משתנות?', a3: 'בתחילת הטיפול לוחצים לחיצה ארוכה על הכפתור, ומאותו רגע השעון סופר מהדקה הזאת. זהו.',
       q4: 'צריך לכוון משהו במעבר לשעון קיץ או חורף?', a4: 'לא. השעון מסונכרן מראש עם שינויי השעון, ולא דורש שום תחזוקה שוטפת.',
-      q5: 'מה קורה כשמחליפים סוללה?', a5: 'ההגדרות נשמרות. את השעה מכוונים שוב בחיבור קצר מהטלפון או מהמחשב, ואפשר גם לשלוח לנו הודעה ונעזור.',
+      q5: 'מה קורה כשמחליפים סוללה?', a5: 'הסוללה מחזיקה לפחות שלוש שנים. כשמחליפים אותה, ההגדרות נשמרות. את השעה מכוונים שוב בחיבור קצר מהטלפון או מהמחשב, ואפשר גם לשלוח לנו הודעה ונעזור.',
       q6: 'אפשר לשנות כמה זמן המסך ריק?', a6: 'כן, בין 30 ל-50 דקות. אפשר גם להציג את השעה כל הזמן, למשל בימים שבהם השעון משמש כשעון רגיל.',
       about_t: 'מי אני?',
       about_p: 'אני אלון ברגר, פסיכולוג בהתמחות קלינית. כמו הרבה קולגות, גם לי השעון מול העיניים הפריע להתרכז, ומשך את תשומת הלב שלי אל הזמן. כדי שאוכל להיות קשוב יותר, יצרתי את Flow Clock, ועכשיו אני רוצה לשתף אותו גם איתכן.',
@@ -480,7 +479,7 @@
       hero_lead: 'Flow Clock is a small clock whose screen stays blank for most of the session and shows the time only in the last minutes. <strong>For anyone bothered by a clock in sight during sessions – we found a solution.</strong>',
       hero_price: 'Launch price: <s>{old}</s> <b>{price}</b>',
       demo_min: 'Minute {m} of the session', demo_blank: 'Screen blank', demo_on: 'Time appears',
-      demo_label: 'Demo: the screen stays blank until 14:45, blinks a few times, then shows the time until the end of the hour.',
+      demo_label: 'Demo: the screen stays blank until 14:45, then shows the time until the end of the hour.',
       demo_after: 'Now you can stay in flow in the session.<br>No thinking about time, until it’s time to end.',
       prob_title: 'A glance at the clock is never silent',
       prob_sub: 'Every therapist knows it: you need to know the time, but you don’t want time to enter the room.',
@@ -489,14 +488,14 @@
       prob3_t: 'You still have to end on time', prob3_p: 'With back-to-back sessions you need to know when the end is near, without counting or guessing.',
       how_title: 'How it works', how_sub: 'A one-time, 30-second setup. After that the clock does the rest every session.',
       how1_t: 'Arrives ready', how1_p: 'The clock arrives set to the right time. To set when sessions start, give the button one long press as a session begins, and it counts from that minute every hour.',
-      how2_t: 'Want to change it? Easy', how2_p: 'The start minute and how long the screen stays blank can be changed from your phone or computer, with no app to download. The setting is saved in the clock. (Not supported on iPhone.)',
-      how3_t: 'The time appears near the end', how3_p: 'When the time comes, the screen blinks a few times and the time appears until the end of the hour. Then the screen clears for the next session.',
+      how2_t: 'Want to change it? Easy', how2_p: 'The start minute and how long the screen stays blank can be changed from your phone or computer, Mac included, with no app to download. The setting is saved in the clock. (Not supported on iPhone.)',
+      how3_t: 'The time appears near the end', how3_p: 'When the time comes, the time quietly appears and stays until the end of the hour. Then the screen clears for the next session.',
       how_note: 'Need a peek in the middle? A short press on the button shows the time for a few seconds.',
       feat_title: 'Simple. Efficient. No fuss.',
       f1_t: 'Ready out of the box', f1_p: 'Arrives set up. A one-time, 30-second setup, with no app and nothing extra to deal with.',
       f2_t: 'No ongoing maintenance', f2_p: 'Already synced with daylight saving changes. Nothing to adjust and nothing to remember.',
       f3_t: 'Completely silent', f3_p: 'No beeps, no vibration, no alerts. Just a screen that changes quietly.',
-      f4_t: 'Built to last for years', f4_p: 'Small, wireless and battery powered. Put it on a shelf and forget about it.',
+      f4_t: 'Built to last for years', f4_p: 'Small and wireless, and the battery lasts at least three years. Put it on a shelf and forget about it.',
       who_title: "Who it's for",
       who1: 'Psychologists and psychotherapists', who2: 'Clinical social workers', who3: 'Art, movement and drama therapists',
       who4: 'Couples and family therapists', who5: 'Shared clinics and rented rooms', who6: 'Clinical supervisors',
@@ -510,7 +509,7 @@
       q2: 'Compatible devices', a2: 'The clock itself needs no device: it arrives ready, and you set the start minute with the button. To change other settings, use Chrome or Edge on a computer (Windows or Mac) or an Android phone, with no app to download. iPhone is not supported yet.',
       q3: 'What if my session times change?', a3: 'Give the button a long press as the session starts, and from then on the clock counts from that minute. That’s it.',
       q4: 'Do I need to adjust it for daylight saving time?', a4: 'No. The clock is already synced with clock changes and needs no ongoing maintenance.',
-      q5: 'What happens when I change the battery?', a5: 'Your settings are kept. Set the time again with a quick connection from your phone or computer, or message us and we’ll help.',
+      q5: 'What happens when I change the battery?', a5: 'The battery lasts at least three years. When you change it, your settings are kept. Set the time again with a quick connection from your phone or computer, or message us and we’ll help.',
       q6: 'Can I change how long the screen stays blank?', a6: 'Yes, from 30 to 50 minutes. You can also show the time all the time, for days when it serves as a regular clock.',
       about_t: 'Who am I?',
       about_p: 'I’m Alon Berger, a clinical psychology intern. Like many of my colleagues, I found that a clock in sight broke my concentration and pulled my attention toward time. So I could be more attentive, I made Flow Clock, and now I’d like to share it with you.',
@@ -562,10 +561,9 @@
   }
 
   // Demo: one hour of a session starting at 14:00. The screen is blank until 14:45,
-  // blinks dark three times, then shows the time until the end of the hour.
+  // then shows the time until the end of the hour.
   // Minutes 0-40 go by fast, 40-45 slow down, and 45-60 run a little slower.
   const SHOW_FROM = 45, START_H = 14;
-  const screen = document.getElementById('screen');
   const digits = document.getElementById('digits');
   let minute = 0;
   let shown = false;
@@ -585,15 +583,6 @@
     return 520;                            // a little slower once the time is shown
   }
 
-  async function blink() {
-    for (let i = 0; i < 3; i++) {
-      screen.classList.add('flash');
-      await sleep(220);
-      screen.classList.remove('flash');
-      await sleep(220);
-    }
-  }
-
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   async function run() {
@@ -608,11 +597,7 @@
       }
       shown = false;
       for (minute = 0; minute < 60; minute++) {
-        if (minute === SHOW_FROM) {
-          renderDemo();
-          await blink();
-          shown = true;
-        }
+        if (minute === SHOW_FROM) shown = true;
         renderDemo();
         await sleep(stepDelay(minute));
       }
