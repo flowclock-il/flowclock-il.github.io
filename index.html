@@ -3,476 +3,545 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>שעון טיפול</title>
+<title>Flow Clock | שעון לחדר הטיפול</title>
+<meta name="description" content="Flow Clock: שעון לחדר הטיפול שהמסך שלו ריק רוב הפגישה, ומציג את השעה רק בדקות האחרונות.">
+<meta property="og:title" content="Flow Clock | שעון לחדר הטיפול">
+<meta property="og:description" content="הזמן יוצא מהחדר, וחוזר רק בסוף. שעון שהמסך שלו ריק רוב הטיפול ומציג את השעה רק בדקות האחרונות.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='6' width='52' height='52' rx='14' fill='%232f5d50'/%3E%3Crect x='16' y='18' width='32' height='22' rx='4' fill='%23e9efe9'/%3E%3Crect x='22' y='46' width='20' height='4' rx='2' fill='%23e9efe9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f5f3ee;
-    --card: #ffffff;
-    --text: #1d2125;
-    --muted: #5d6570;
-    --line: #e1ddd3;
-    --accent: #2d6b5a;
-    --accent-text: #ffffff;
-    --accent-soft: #e2eee8;
-    --warn: #96451a;
-    --warn-soft: #f7e9df;
-    --ok: #2d6b5a;
-    --chip: #efece5;
+    --bg: #f6f2ea;
+    --bg-alt: #efe9dd;
+    --card: #fffdf9;
+    --text: #1f2422;
+    --muted: #5b625e;
+    --line: #e2dbcc;
+    --accent: #2f5d50;
+    --accent-ink: #ffffff;
+    --accent-soft: #dfeae4;
+    --wa: #1f8f55;
+    --device: #e9e6df;
+    --device-edge: #d3cec3;
+    --screen: #dfe3da;
+    --screen-ink: #1b1f1c;
+    --serif: "Frank Ruhl Libre", Georgia, serif;
+    --sans: "Assistant", system-ui, "Segoe UI", Arial, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #15181b;
-      --card: #1e2226;
-      --text: #e9ecee;
-      --muted: #a2abb4;
-      --line: #30363c;
-      --accent: #5fb39a;
-      --accent-text: #0f1a16;
-      --accent-soft: #20332c;
-      --warn: #f0a77d;
-      --warn-soft: #3a261b;
-      --ok: #5fb39a;
-      --chip: #2a2f34;
+    :root {
+      --bg: #141716;
+      --bg-alt: #1a1e1c;
+      --card: #1f2422;
+      --text: #ecefed;
+      --muted: #a8b0ac;
+      --line: #313835;
+      --accent: #7cc0a8;
+      --accent-ink: #0f1a16;
+      --accent-soft: #23332d;
+      --wa: #43c07e;
+      --device: #2b302e;
+      --device-edge: #3a403d;
+      --screen: #cfd5cc;
+      --screen-ink: #151816;
     }
   }
-  :root[data-theme="dark"] {
-    --bg: #15181b;
-    --card: #1e2226;
-    --text: #e9ecee;
-    --muted: #a2abb4;
-    --line: #30363c;
-    --accent: #5fb39a;
-    --accent-text: #0f1a16;
-    --accent-soft: #20332c;
-    --warn: #f0a77d;
-    --warn-soft: #3a261b;
-    --ok: #5fb39a;
-    --chip: #2a2f34;
-  }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    font: 17px/1.6 system-ui, "Segoe UI", Arial, sans-serif;
+    font: 18px/1.65 var(--sans);
+    -webkit-font-smoothing: antialiased;
   }
-  main { max-width: 540px; margin: 0 auto; padding: 32px 16px 56px; }
-  h1 { font-size: 28px; line-height: 1.25; margin: 0 0 6px; }
-  .sub { color: var(--muted); margin: 0 0 24px; }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 20px;
-    margin-bottom: 16px;
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  @media (max-width: 480px) { .wrap { padding: 0 16px; } }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
   }
-  h2 { font-size: 19px; margin: 0 0 12px; }
-  ol { padding-inline-start: 22px; margin: 0 0 16px; }
-  li { margin-bottom: 6px; }
-  code {
-    background: var(--chip);
-    padding: 1px 6px;
-    border-radius: 5px;
+  .bar { display: flex; align-items: center; gap: 16px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; text-decoration: none; }
+  .brand svg { width: 30px; height: 30px; flex: none; }
+  nav.links { display: flex; gap: 22px; margin-inline-start: 24px; }
+  nav.links a { text-decoration: none; color: var(--muted); font-size: 16px; }
+  nav.links a:hover { color: var(--text); }
+  .bar .spacer { flex: 1; }
+  .lang {
+    font: inherit; font-size: 15px; color: var(--text);
+    background: transparent; border: 1px solid var(--line);
+    border-radius: 999px; padding: 6px 14px; cursor: pointer;
+  }
+  @media (max-width: 820px) { nav.links { display: none; } }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    font: inherit; font-weight: 700; font-size: 18px;
+    text-decoration: none; border-radius: 14px; padding: 14px 22px;
+    border: 2px solid transparent; cursor: pointer;
+  }
+  .btn svg { width: 22px; height: 22px; flex: none; }
+  .btn-wa { background: var(--wa); color: #fff; }
+  .btn-wa:hover { filter: brightness(1.06); }
+  .btn-ghost { border-color: var(--line); color: var(--text); background: var(--card); }
+  .btn-small { font-size: 15px; padding: 8px 14px; border-radius: 10px; }
+  .btn:focus-visible, .lang:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  @media (max-width: 480px) { .bar .btn-small span { display: none; } .bar .btn-small { padding: 8px 10px; } }
+
+  /* Hero */
+  .hero { padding: 72px 0 64px; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; gap: 40px; } .hero { padding-top: 44px; } }
+  .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: .02em; margin: 0 0 12px; font-size: 16px; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.2; margin: 0; }
+  h1 { font-size: clamp(38px, 6vw, 60px); margin-bottom: 20px; text-wrap: balance; }
+  .lead { font-size: 20px; color: var(--muted); max-width: 34em; margin: 0 0 28px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .price-chip {
+    display: inline-block; margin-top: 20px; font-size: 16px; color: var(--muted);
+  }
+  .price-chip b { color: var(--text); font-size: 18px; }
+
+  /* Clock demo */
+  .demo { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .device {
+    width: min(320px, 82vw); aspect-ratio: 1 / 1;
+    background: var(--device); border: 1px solid var(--device-edge);
+    border-radius: 34px; padding: 30px;
+    box-shadow: 0 30px 60px -30px rgba(30, 40, 35, .35), inset 0 1px 0 rgba(255,255,255,.5);
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  .screen {
+    flex: 1; background: var(--screen); border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,.12);
     direction: ltr;
-    unicode-bidi: isolate;
-    font-size: 15px;
   }
-  button {
-    font: inherit;
-    color: var(--text);
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 12px 16px;
-    cursor: pointer;
+  .digits {
+    font-family: "Assistant", sans-serif; font-weight: 700;
+    font-size: clamp(56px, 16vw, 78px); letter-spacing: .02em;
+    color: var(--screen-ink); font-variant-numeric: tabular-nums;
+    opacity: 0; transition: opacity .6s ease;
   }
-  button:disabled { opacity: .5; cursor: default; }
-  button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  .primary {
-    width: 100%;
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--accent-text);
-    font-size: 19px;
-    font-weight: 600;
-    padding: 14px 16px;
+  .digits.on { opacity: 1; }
+  .device-btns { display: flex; justify-content: center; gap: 10px; }
+  .device-btns i { width: 46px; height: 6px; border-radius: 3px; background: var(--device-edge); }
+  .timeline { width: min(320px, 82vw); }
+  .track { position: relative; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+  .track .zone { position: absolute; top: 0; bottom: 0; inset-inline-start: 83.333%; inset-inline-end: 0; background: var(--accent-soft); }
+  .track .fill { position: absolute; top: 0; bottom: 0; inset-inline-start: 0; width: 0; background: var(--accent); border-radius: 4px; }
+  .demo-caption { display: flex; justify-content: space-between; margin-top: 8px; font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .demo-caption b { color: var(--text); }
+  @media (prefers-reduced-motion: reduce) { .digits { transition: none; } }
+
+  /* Sections */
+  section.block { padding: 72px 0; }
+  section.alt { background: var(--bg-alt); }
+  .sec-head { max-width: 40em; margin-bottom: 36px; }
+  h2 { font-size: clamp(30px, 4.2vw, 42px); margin-bottom: 12px; text-wrap: balance; }
+  .sec-head p { color: var(--muted); margin: 0; font-size: 19px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  @media (max-width: 860px) { .grid3, .grid2 { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px; }
+  .card h3 { font-size: 22px; margin-bottom: 8px; }
+  .card p { margin: 0; color: var(--muted); }
+  .step-num {
+    width: 38px; height: 38px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--accent); color: var(--accent-ink); font-weight: 700; margin-bottom: 14px;
   }
-  .choices {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 8px;
-  }
-  .choice {
-    font-size: 22px;
-    font-weight: 600;
-    padding: 16px 0;
-    font-variant-numeric: tabular-nums;
-  }
-  .label { margin: 0 0 8px; color: var(--muted); }
-  .label.or { margin: 12px 0 8px; }
-  .label.after { margin: 8px 0 0; font-size: 15px; }
-  h2.next { margin-top: 22px; }
-  .choices.four { grid-template-columns: repeat(4, 1fr); }
-  .btrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
-  .btrow .hint { color: var(--muted); font-size: 15px; }
-  .btrow button { flex: 0 0 auto; font-size: 15px; padding: 10px 12px; }
-  .choice.always { width: 100%; font-size: 18px; padding: 14px 0; }
-  .choice[aria-pressed="true"] {
-    background: var(--accent-soft);
-    border: 2px solid var(--accent);
-    color: var(--accent);
-  }
-  @media (max-width: 420px) {
-    .choices { gap: 6px; }
-    .choice { font-size: 19px; padding: 14px 0; }
-  }
-  @media (max-width: 330px) {
-    .choices { grid-template-columns: repeat(3, 1fr); }
-  }
-  .summary { font-size: 19px; font-weight: 600; margin: 16px 0 2px; }
-  .example { color: var(--muted); margin: 0; }
-  .status { margin-top: 12px; min-height: 1.6em; color: var(--muted); }
-  .status.ok { color: var(--ok); }
-  .status.err { color: var(--warn); }
-  .detail { font-size: 13px; color: var(--muted); text-align: right; overflow-wrap: anywhere; }
-  .info {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    margin-top: 16px;
-    padding-top: 14px;
-    border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 16px;
-  }
-  .note { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; margin-top: 12px; }
-  .footer-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-  .footer-actions button { flex: 1 1 auto; }
-  details summary { cursor: pointer; font-weight: 600; font-size: 18px; }
-  details ul { padding-inline-start: 22px; margin: 10px 0 0; }
-  details li { margin-bottom: 8px; }
+  .note { margin-top: 22px; color: var(--muted); }
+  .feat-ico { width: 36px; height: 36px; color: var(--accent); margin-bottom: 12px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; padding: 0; list-style: none; }
+  .chips li { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; }
+  .gift { display: flex; gap: 18px; align-items: flex-start; background: var(--accent-soft); border-color: transparent; }
+  .gift .feat-ico { flex: none; margin: 4px 0 0; }
+
+  /* Price */
+  .price-card { max-width: 560px; margin: 0 auto; text-align: center; padding: 40px 32px; }
+  .price-card .amount { font-family: var(--serif); font-size: 64px; font-weight: 700; line-height: 1; margin: 12px 0 4px; }
+  .price-card .per { color: var(--muted); margin: 0 0 24px; }
+  .incl { list-style: none; padding: 0; margin: 0 auto 28px; text-align: start; display: inline-block; }
+  .incl li { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+  .incl li::before { content: ""; width: 20px; height: 20px; flex: none; border-radius: 50%; background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%232f5d50' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; }
+  .price-card .small { color: var(--muted); font-size: 16px; margin: 18px 0 0; }
+
+  /* FAQ */
+  .faq { max-width: 760px; }
+  details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+  details summary { cursor: pointer; font-weight: 700; font-size: 19px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: "+"; color: var(--accent); font-size: 24px; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 10px 0 0; color: var(--muted); }
+
+  /* Final CTA */
+  .final { text-align: center; }
+  .final p { color: var(--muted); font-size: 19px; margin: 0 0 26px; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 15px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; }
+  footer a { color: var(--muted); }
   .hidden { display: none !important; }
 </style>
 </head>
 <body>
-<main>
-  <h1>שעון טיפול</h1>
-  <p class="sub">השעון ריק רוב הזמן, ומראה את השעה רק בסוף כל טיפול.</p>
 
-  <section class="card" id="connectCard">
-    <h2>חיבור לשעון</h2>
-    <ol>
-      <li>לחצו לחיצה קצרה על הכפתור העליון בצד השעון.</li>
-      <li>לחצו כאן על <b>התחברות לשעון</b> ובחרו את השעון מהרשימה. השם שלו מתחיל ב-<code>BTH_</code>.</li>
-    </ol>
-    <button id="connect" class="primary">התחברות לשעון</button>
-    <div id="status" class="status" role="status" aria-live="polite"></div>
-    <div id="detail" class="detail" dir="ltr"></div>
-    <div id="nobt" class="note hidden">הדפדפן הזה לא יכול להתחבר בבלוטות'. פתחו את הדף ב-Google Chrome או ב-Microsoft Edge, במחשב או בטלפון אנדרואיד.</div>
-  </section>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Flow Clock">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="6" width="52" height="52" rx="14" fill="var(--accent)"/><rect x="16" y="18" width="32" height="22" rx="4" fill="var(--bg)"/><rect x="22" y="46" width="20" height="4" rx="2" fill="var(--bg)"/></svg>
+      <span>Flow Clock</span>
+    </a>
+    <nav class="links" aria-label="ניווט">
+      <a href="#how" data-i18n="nav_how"></a>
+      <a href="#who" data-i18n="nav_who"></a>
+      <a href="#price" data-i18n="nav_price"></a>
+      <a href="#faq" data-i18n="nav_faq"></a>
+    </nav>
+    <div class="spacer"></div>
+    <button class="lang" id="langBtn" type="button"></button>
+    <a class="btn btn-wa btn-small wa-link" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
+      <span data-i18n="cta_short"></span>
+    </a>
+  </div>
+</header>
 
-  <section class="card hidden" id="controls">
-    <h2>באיזו דקה מתחילים הטיפולים?</h2>
-    <div class="choices four" role="group" aria-label="דקת תחילת הטיפולים">
-      <button class="choice" data-base="0" dir="ltr" aria-pressed="false">:00</button>
-      <button class="choice" data-base="15" dir="ltr" aria-pressed="false">:15</button>
-      <button class="choice" data-base="30" dir="ltr" aria-pressed="false">:30</button>
-      <button class="choice" data-base="45" dir="ltr" aria-pressed="false">:45</button>
-    </div>
-    <p class="label after">אפשר גם בלי מחשב: בתחילת טיפול החזיקו את הכפתור התחתון של השעון 5 שניות, והטיפולים ייספרו מאותה דקה. ראו למטה.</p>
+<main id="top">
 
-    <h2 class="next">כמה דקות להשאיר את המסך ריק?</h2>
-    <p class="label">אחרי הזמן הזה השעה מופיעה, ונשארת עד 60 דקות מתחילת הטיפול.</p>
-    <div class="choices" role="group" aria-label="דקת ההתחלה">
-      <button class="choice" data-min="30" aria-pressed="false">30</button>
-      <button class="choice" data-min="35" aria-pressed="false">35</button>
-      <button class="choice" data-min="40" aria-pressed="false">40</button>
-      <button class="choice" data-min="45" aria-pressed="false">45</button>
-      <button class="choice" data-min="50" aria-pressed="false">50</button>
-    </div>
-    <p class="label or">או:</p>
-    <button class="choice always" data-min="0" aria-pressed="false">השעה מוצגת תמיד</button>
-    <p id="summary" class="summary"></p>
-    <p id="example" class="example"></p>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow" data-i18n="hero_eyebrow"></p>
+        <h1 data-i18n="hero_title"></h1>
+        <p class="lead" data-i18n="hero_lead"></p>
+        <div class="cta-row">
+          <a class="btn btn-wa wa-link" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
+            <span data-i18n="cta_wa"></span>
+          </a>
+          <a class="btn btn-ghost" href="#how" data-i18n="cta_how"></a>
+        </div>
+        <p class="price-chip" data-i18n="hero_price"></p>
+      </div>
 
-    <div class="btrow hidden" id="btrow">
-      <div><b>חיסכון בסוללה</b><br><span id="btinfo" class="hint"></span></div>
-      <button id="bttoggle"></button>
-    </div>
-
-    <div class="info">
-      <span id="timeinfo"></span>
-      <span id="dstinfo"></span>
-      <span>אחרי הבחירה אפשר לסגור את הדף. ההגדרה נשמרת בשעון.</span>
-    </div>
-
-    <div class="footer-actions">
-      <button id="disconnect">סיום</button>
+      <div class="demo" aria-label="" id="demo">
+        <div class="device">
+          <div class="screen"><span class="digits" id="digits">14:50</span></div>
+          <div class="device-btns" aria-hidden="true"><i></i><i></i></div>
+        </div>
+        <div class="timeline" aria-hidden="true">
+          <div class="track"><span class="zone"></span><span class="fill" id="fill"></span></div>
+          <div class="demo-caption"><span id="demoMin"></span><b id="demoState"></b></div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="card">
-    <details>
-      <summary>הכפתור התחתון של השעון</summary>
-      <ul>
-        <li><b>לחיצה קצרה:</b> השעה האמיתית מופיעה לכמה שניות, ואז המסך חוזר להיות ריק.</li>
-        <li><b>החזקה של 5 שניות:</b> בתחילת טיפול החזיקו את הכפתור 5 שניות ועזבו. יופיע <bdi dir="ltr">SEt</bdi> לכמה שניות, ומאותו רגע כל הטיפולים נספרים מהדקה הזאת. לדוגמה, אם החזקתם ב-<bdi dir="ltr">13:15</bdi>, גם הטיפול הבא נספר מ-<bdi dir="ltr">14:15</bdi>, וכן הלאה.</li>
-        <li>זה נשאר כך עד שמשנים: בהחזקה נוספת של 5 שניות, או בבחירת דקת התחלה בדף הזה.</li>
-        <li>בזמן ההחזקה לא קורה כלום. הפעולה קורית כשעוזבים את הכפתור.</li>
+  <section class="block alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="prob_title"></h2>
+        <p data-i18n="prob_sub"></p>
+      </div>
+      <div class="grid3">
+        <div class="card"><h3 data-i18n="prob1_t"></h3><p data-i18n="prob1_p"></p></div>
+        <div class="card"><h3 data-i18n="prob2_t"></h3><p data-i18n="prob2_p"></p></div>
+        <div class="card"><h3 data-i18n="prob3_t"></h3><p data-i18n="prob3_p"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="how_title"></h2>
+        <p data-i18n="how_sub"></p>
+      </div>
+      <div class="grid3">
+        <div class="card"><span class="step-num">1</span><h3 data-i18n="how1_t"></h3><p data-i18n="how1_p"></p></div>
+        <div class="card"><span class="step-num">2</span><h3 data-i18n="how2_t"></h3><p data-i18n="how2_p"></p></div>
+        <div class="card"><span class="step-num">3</span><h3 data-i18n="how3_t"></h3><p data-i18n="how3_p"></p></div>
+      </div>
+      <p class="note" data-i18n="how_note"></p>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="wrap">
+      <div class="sec-head"><h2 data-i18n="feat_title"></h2></div>
+      <div class="grid2">
+        <div class="card">
+          <svg class="feat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7 9 18l-5-5"/></svg>
+          <h3 data-i18n="f1_t"></h3><p data-i18n="f1_p"></p>
+        </div>
+        <div class="card">
+          <svg class="feat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+          <h3 data-i18n="f2_t"></h3><p data-i18n="f2_p"></p>
+        </div>
+        <div class="card">
+          <svg class="feat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><circle cx="12" cy="15" r="2.5"/><path d="M9 7h6"/></svg>
+          <h3 data-i18n="f3_t"></h3><p data-i18n="f3_p"></p>
+        </div>
+        <div class="card">
+          <svg class="feat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2"/><path d="M6 10v4M10 10v4"/></svg>
+          <h3 data-i18n="f4_t"></h3><p data-i18n="f4_p"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="who">
+    <div class="wrap">
+      <div class="sec-head"><h2 data-i18n="who_title"></h2></div>
+      <ul class="chips">
+        <li data-i18n="who1"></li><li data-i18n="who2"></li><li data-i18n="who3"></li>
+        <li data-i18n="who4"></li><li data-i18n="who5"></li><li data-i18n="who6"></li>
       </ul>
-    </details>
+      <div class="card gift">
+        <svg class="feat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8c-2-4-6-4-6-1.5S10 8 12 8Zm0 0c2-4 6-4 6-1.5S14 8 12 8Z"/></svg>
+        <div><h3 data-i18n="gift_t"></h3><p data-i18n="gift_p"></p></div>
+      </div>
+    </div>
   </section>
 
-  <section class="card">
-    <details>
-      <summary>החלפתם סוללה?</summary>
-      <p style="margin:10px 0 0">אחרי החלפת סוללה השעון לא יודע מה השעה, ולכן הוא מציג <bdi dir="ltr">--:--</bdi>. התחברו אליו מהדף הזה, והשעה והתאריך יתכוונו לבד. הדקה שבחרתם נשמרת גם בלי סוללה.</p>
-    </details>
+  <section class="block alt" id="price">
+    <div class="wrap">
+      <div class="card price-card">
+        <h2 data-i18n="price_title"></h2>
+        <p class="amount" id="priceAmount"></p>
+        <p class="per" data-i18n="price_per"></p>
+        <ul class="incl">
+          <li data-i18n="inc1"></li><li data-i18n="inc2"></li><li data-i18n="inc3"></li><li data-i18n="inc4"></li>
+        </ul>
+        <div>
+          <a class="btn btn-wa wa-link" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
+            <span data-i18n="cta_order"></span>
+          </a>
+        </div>
+        <p class="small" data-i18n="price_multi"></p>
+      </div>
+    </div>
   </section>
 
-  <section class="card">
-    <details>
-      <summary>לא מצליחים להתחבר?</summary>
-      <ul>
-        <li>הדף עובד רק ב-<b>Google Chrome</b> או ב-<b>Microsoft Edge</b>, במחשב או בטלפון אנדרואיד. באייפון הוא לא עובד.</li>
-        <li>ודאו שהבלוטות' של המחשב או הטלפון דלוק.</li>
-        <li>קרבו את השעון למכשיר, לחצו שוב לחיצה קצרה על הכפתור העליון שלו ונסו שוב.</li>
-        <li>אם השעון עדיין לא מופיע ברשימה, כבו את הבלוטות' של המחשב, הדליקו אותו שוב ונסו שוב.</li>
-      </ul>
-    </details>
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="sec-head"><h2 data-i18n="faq_title"></h2></div>
+      <div class="faq">
+        <details><summary data-i18n="q1"></summary><p data-i18n="a1"></p></details>
+        <details><summary data-i18n="q2"></summary><p data-i18n="a2"></p></details>
+        <details><summary data-i18n="q3"></summary><p data-i18n="a3"></p></details>
+        <details><summary data-i18n="q4"></summary><p data-i18n="a4"></p></details>
+        <details><summary data-i18n="q5"></summary><p data-i18n="a5"></p></details>
+      </div>
+    </div>
   </section>
+
+  <section class="block alt final">
+    <div class="wrap">
+      <h2 data-i18n="final_title"></h2>
+      <p data-i18n="final_p"></p>
+      <a class="btn btn-wa wa-link" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
+        <span data-i18n="cta_wa"></span>
+      </a>
+    </div>
+  </section>
+
 </main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Flow Clock</span>
+    <span>
+      <a href="setup/" data-i18n="foot_setup"></a>
+      <span id="igWrap" class="hidden"> · <a id="igLink" href="#" target="_blank" rel="noopener">Instagram</a></span>
+    </span>
+  </div>
+</footer>
 
 <script>
 (() => {
-  const SERVICE = 0x1f10, CHAR = 0x1f1f;
-  const CMD_TIME = 0x23, CMD_SESSION = 0x7a;
-  const END_MIN = 60; // the time disappears at the next full hour
+  // ===== Edit these =====
+  const CONFIG = {
+    whatsapp: '972526166774', // international format, digits only, e.g. 972501234567
+    instagram: '',       // full URL, e.g. https://instagram.com/flowclock
+    price: '₪249',
+  };
+  // ======================
 
-  const $ = (id) => document.getElementById(id);
-  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  const pad = (n) => String(n).padStart(2, '0');
-  const ltr = (s) => `<bdi dir="ltr">${s}</bdi>`;
+  const T = {
+    he: {
+      _title: 'Flow Clock | שעון לחדר הטיפול',
+      _wa: 'היי, אשמח לשמוע על Flow Clock',
+      lang_btn: 'English',
+      nav_how: 'איך זה עובד', nav_who: 'למי זה מתאים', nav_price: 'מחיר', nav_faq: 'שאלות',
+      cta_short: 'וואטסאפ', cta_wa: 'לפרטים בוואטסאפ', cta_how: 'איך זה עובד', cta_order: 'להזמנה בוואטסאפ',
+      hero_eyebrow: 'שעון לחדר הטיפול',
+      hero_title: 'הזמן יוצא מהחדר.<br>וחוזר רק בסוף.',
+      hero_lead: 'Flow Clock הוא שעון קטן שהמסך שלו נשאר ריק רוב הטיפול, ומציג את השעה רק בדקות האחרונות. כך אפשר להיות נוכחים לגמרי, בלי להציץ בשעון ובלי טלפון על השולחן.',
+      hero_price: 'מחיר השקה: <b>{price}</b>',
+      demo_min: 'דקה {m} בטיפול', demo_blank: 'המסך ריק', demo_on: 'השעה מופיעה',
+      demo_label: 'הדגמה: המסך ריק עד הדקה ה-50 של הטיפול, ואז השעה מופיעה עד סוף השעה.',
+      prob_title: 'מבט אל השעון לא עובר בשקט',
+      prob_sub: 'כל מטפל מכיר את זה: צריך לדעת מה השעה, אבל לא רוצים שהזמן ייכנס לחדר.',
+      prob1_t: 'מטופלים שמים לב', prob1_p: 'מבט חטוף לשעון או לטלפון נקלט, ולפעמים נחווה כחוסר עניין או כרצון לסיים.',
+      prob2_t: 'שעון גלוי מושך תשומת לב', prob2_p: 'יש מטופלים שעוקבים אחרי הדקות במקום להיות בחדר, במיוחד כשיש חרדה סביב סיום.',
+      prob3_t: 'ובכל זאת צריך לסיים בזמן', prob3_p: 'כשהטיפולים צמודים זה לזה, צריך לדעת מתי מתקרבים לסוף, בלי לחשב ובלי לנחש.',
+      how_title: 'איך זה עובד', how_sub: 'מגדירים פעם אחת, והשעון עושה את השאר בכל טיפול.',
+      how1_t: 'קובעים מתי הטיפולים מתחילים', how1_p: 'בשעה עגולה, או בדקה 15, 30 או 45 של כל שעה. אפשר גם בלי טלפון: בתחילת טיפול מחזיקים את הכפתור 5 שניות, ומשם השעון סופר מאותה דקה בכל שעה.',
+      how2_t: 'בוחרים כמה זמן המסך ריק', how2_p: 'בין 30 ל-50 דקות, בקפיצות של 5. ההגדרה נשמרת בשעון, ולא צריך לגעת בה שוב.',
+      how3_t: 'השעה מופיעה לקראת הסוף', how3_p: 'מהדקה שבחרתם ועד סוף השעה השעה מוצגת, ואז המסך מתרוקן לקראת הטיפול הבא.',
+      how_note: 'צריכים להציץ באמצע? לחיצה קצרה על הכפתור מציגה את השעה לכמה שניות.',
+      feat_title: 'מה מקבלים',
+      f1_t: 'מוכן לשימוש', f1_p: 'השעון מגיע מכוון לשעה ולהרגלי העבודה שלכם. מניחים על המדף ומתחילים.',
+      f2_t: 'שקט לגמרי', f2_p: 'בלי צלצול, בלי רטט ובלי התראות. רק מסך שמשתנה בשקט.',
+      f3_t: 'בלי אפליקציה', f3_p: 'את דקת ההתחלה משנים בכפתור. מי שרוצה יכול לשנות את כל ההגדרות גם מדף אינטרנט, בכרום או באדג׳ במחשב או באנדרואיד.',
+      f4_t: 'קטן ואלחוטי', f4_p: 'עובד על סוללה, בלי כבלים, ונכנס לכל מדף או שולחן צד.',
+      who_title: 'למי זה מתאים',
+      who1: 'פסיכולוגים ופסיכותרפיסטים', who2: 'עובדים סוציאליים קליניים', who3: 'מטפלים באמנות, בתנועה ובדרמה',
+      who4: 'מטפלים זוגיים ומשפחתיים', who5: 'קליניקות משותפות וחדרים להשכרה', who6: 'מדריכים ומדריכות',
+      gift_t: 'מתנה לסיום התמחות', gift_p: 'מתנה שימושית למי שפותח קליניקה, או תודה למדריך או למדריכה בסוף השנה.',
+      price_title: 'מחיר השקה', price_per: 'לשעון אחד',
+      inc1: 'שעון מוכן ומכוון', inc2: 'סוללה מותקנת', inc3: 'כרטיס הוראות קצר', inc4: 'עזרה בהגדרה בוואטסאפ',
+      price_multi: 'רוצים כמה שעונים לקליניקה משותפת? כתבו לנו ונתאים הצעה.',
+      faq_title: 'שאלות נפוצות',
+      q1: 'המטופל יכול לראות את השעון?', a1: 'אפשר להעמיד את השעון איפה שנוח לכם, גם מול המטופל. רוב הזמן המסך ריק, כך שאין שם שעה לעקוב אחריה.',
+      q2: 'זה עובד עם אייפון?', a2: 'השעון עצמו לא צריך טלפון: הוא מגיע מכוון, ואת דקת ההתחלה משנים בכפתור. דף ההגדרות המלא עובד בכרום או באדג׳ במחשב ובאנדרואיד, אבל עדיין לא באייפון.',
+      q3: 'מה אם שעות הטיפולים שלי משתנות?', a3: 'בתחילת הטיפול מחזיקים את הכפתור 5 שניות, ומאותו רגע השעון סופר מהדקה הזאת.',
+      q4: 'מה קורה כשמחליפים סוללה?', a4: 'ההגדרות נשמרות. את השעה מכוונים שוב בחיבור קצר לדף ההגדרות, ואפשר גם לשלוח לנו הודעה ונעזור.',
+      q5: 'אפשר לשנות כמה זמן המסך ריק?', a5: 'כן, בין 30 ל-50 דקות. אפשר גם להציג את השעה כל הזמן, למשל בימים שבהם השעון משמש כשעון רגיל.',
+      final_title: 'רוצים לשמוע עוד?', final_p: 'כתבו לנו בוואטסאפ, ונחזור אליכם עם כל הפרטים.',
+      foot_setup: 'כבר יש לכם Flow Clock? לדף ההגדרות',
+    },
+    en: {
+      _title: 'Flow Clock | A clock for the therapy room',
+      _wa: "Hi, I'd like to hear about Flow Clock",
+      lang_btn: 'עברית',
+      nav_how: 'How it works', nav_who: "Who it's for", nav_price: 'Price', nav_faq: 'FAQ',
+      cta_short: 'WhatsApp', cta_wa: 'Ask on WhatsApp', cta_how: 'How it works', cta_order: 'Order on WhatsApp',
+      hero_eyebrow: 'A clock for the therapy room',
+      hero_title: 'Time leaves the room.<br>It comes back at the end.',
+      hero_lead: 'Flow Clock is a small clock whose screen stays blank for most of the session and shows the time only in the last minutes. You stay fully present, with no glances at a clock and no phone on the table.',
+      hero_price: 'Launch price: <b>{price}</b>',
+      demo_min: 'Minute {m} of the session', demo_blank: 'Screen blank', demo_on: 'Time appears',
+      demo_label: 'Demo: the screen stays blank until minute 50 of the session, then shows the time until the end of the hour.',
+      prob_title: 'A glance at the clock is never silent',
+      prob_sub: 'Every therapist knows it: you need to know the time, but you don’t want time to enter the room.',
+      prob1_t: 'Clients notice', prob1_p: 'A quick look at a clock or phone gets noticed, and can feel like boredom or a wish to wrap up.',
+      prob2_t: 'A visible clock pulls attention', prob2_p: 'Some clients watch the minutes instead of being in the room, especially when endings are hard.',
+      prob3_t: 'You still have to end on time', prob3_p: 'With back-to-back sessions you need to know when the end is near, without counting or guessing.',
+      how_title: 'How it works', how_sub: 'Set it once, and the clock does the rest every session.',
+      how1_t: 'Set when sessions start', how1_p: 'On the hour, quarter past, half past or quarter to. No phone needed: hold the button for 5 seconds as a session starts, and the clock counts from that minute every hour.',
+      how2_t: 'Choose how long the screen stays blank', how2_p: '30, 35, 40, 45 or 50 minutes. The setting is saved in the clock, so you never have to touch it again.',
+      how3_t: 'The time appears near the end', how3_p: 'From the minute you chose until the end of the hour the time is shown, then the screen clears for the next session.',
+      how_note: 'Need a peek in the middle? A short press on the button shows the time for a few seconds.',
+      feat_title: 'What you get',
+      f1_t: 'Ready to use', f1_p: 'The clock arrives set to the right time and to your working hours. Put it on a shelf and start.',
+      f2_t: 'Completely silent', f2_p: 'No beeps, no vibration, no alerts. Just a screen that changes quietly.',
+      f3_t: 'No app', f3_p: 'Change the start minute with the button. If you like, every setting can also be changed from a web page in Chrome or Edge on a computer or Android phone.',
+      f4_t: 'Small and wireless', f4_p: 'Runs on a battery, no cables, and fits on any shelf or side table.',
+      who_title: "Who it's for",
+      who1: 'Psychologists and psychotherapists', who2: 'Clinical social workers', who3: 'Art, movement and drama therapists',
+      who4: 'Couples and family therapists', who5: 'Shared clinics and rented rooms', who6: 'Clinical supervisors',
+      gift_t: 'A gift for finishing training', gift_p: 'A useful gift for someone opening a practice, or a thank-you for a supervisor at the end of the year.',
+      price_title: 'Launch price', price_per: 'per clock',
+      inc1: 'Clock set up and ready', inc2: 'Battery installed', inc3: 'Short instruction card', inc4: 'Setup help on WhatsApp',
+      price_multi: 'Need several clocks for a shared clinic? Write to us for a quote.',
+      faq_title: 'Questions',
+      q1: 'Can the client see the clock?', a1: 'Place it wherever suits you, even facing the client. Most of the time the screen is blank, so there is no time to watch.',
+      q2: 'Does it work with an iPhone?', a2: 'The clock itself needs no phone: it arrives set up, and you change the start minute with the button. The full settings page works in Chrome or Edge on a computer or Android, but not yet on iPhone.',
+      q3: 'What if my session times change?', a3: 'Hold the button for 5 seconds as the session starts, and from then on the clock counts from that minute.',
+      q4: 'What happens when I change the battery?', a4: 'Your settings are kept. Set the time again with a quick connection to the settings page, or message us and we’ll help.',
+      q5: 'Can I change how long the screen stays blank?', a5: 'Yes, from 30 to 50 minutes. You can also show the time all the time, for days when it serves as a regular clock.',
+      final_title: 'Want to hear more?', final_p: 'Message us on WhatsApp and we’ll get back to you with all the details.',
+      foot_setup: 'Already have a Flow Clock? Go to settings',
+    },
+  };
 
-  let device = null, chr = null;
-  let ses = null;          // {enable, start, end, dst}
-  let busy = false;        // true while connecting: dropped links are retried, not reported
-  let userEnded = false;   // true when the person pressed "סיום"
-  let waitReply = null;    // {cmd, resolve}: waiting for the clock's answer to a command
+  let lang = 'he';
+  try {
+    const q = new URLSearchParams(location.search).get('lang');
+    const saved = localStorage.getItem('fc-lang');
+    if (q === 'en' || q === 'he') lang = q;
+    else if (saved === 'en' || saved === 'he') lang = saved;
+  } catch (e) {}
 
-  function setStatus(text, kind, detail) {
-    $('status').textContent = text;
-    $('status').className = 'status' + (kind ? ' ' + kind : '');
-    $('detail').textContent = detail ? 'פרטים טכניים: ' + detail : '';
+  function waHref() {
+    if (!CONFIG.whatsapp) return '#';
+    return 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(T[lang]._wa);
   }
 
-  function render() {
-    const connected = !!chr;
-    $('controls').classList.toggle('hidden', !(connected && ses));
-    $('connect').textContent = connected ? 'מחובר לשעון' : 'התחברות לשעון';
-    $('connect').disabled = connected || busy;
-    if (!ses) return;
-    const always = ses.enable && ses.start === 0 && ses.end >= 60;
-    document.querySelectorAll('.choice[data-min]').forEach((b) => {
-      b.setAttribute('aria-pressed', String(ses.enable && Number(b.dataset.min) === ses.start));
+  function apply() {
+    const t = T[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+    document.title = t._title;
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const s = t[el.dataset.i18n];
+      if (s !== undefined) el.innerHTML = s.replace('{price}', CONFIG.price);
     });
-    document.querySelectorAll('.choice[data-base]').forEach((b) => {
-      b.setAttribute('aria-pressed', String(Number(b.dataset.base) === ses.base));
-    });
-    if (always) {
-      $('summary').textContent = 'השעה מוצגת כל הזמן.';
-      $('example').textContent = 'השעון מתנהג כמו שעון רגיל. כדי לחזור למצב שעון טיפול, בחרו כמה דקות להשאיר את המסך ריק.';
-    } else if (ses.enable) {
-      const len = Math.min(ses.end, 60);
-      $('summary').innerHTML = `הטיפולים מתחילים בדקה ${ltr(':' + pad(ses.base))} בכל שעה. השעה תופיע ${ses.start} דקות אחרי תחילת הטיפול, ותיעלם ${len} דקות אחרי תחילתו.`;
-      const at = (min) => { const t = 10 * 60 + ses.base + min; return pad(Math.floor(t / 60) % 24) + ':' + pad(t % 60); };
-      $('example').innerHTML = `לדוגמה: טיפול שמתחיל ב-${ltr(at(0))}: השעה מוצגת מ-${ltr(at(ses.start))} עד ${ltr(at(len))}, ובשאר הזמן המסך ריק.`;
-    } else {
-      $('summary').textContent = 'השעון נמצא עכשיו במצב מדחום רגיל.';
-      $('example').textContent = 'בחרו אחת האפשרויות למעלה כדי להחזיר אותו להצגת השעה.';
-    }
-    $('btrow').classList.toggle('hidden', ses.btOff === null);
-    if (ses.btOff !== null) {
-      $('btinfo').textContent = ses.btOff
-        ? 'הבלוטות\' של השעון כבוי, ונדלק לשתי דקות אחרי לחיצה קצרה על הכפתור העליון.'
-        : 'הבלוטות\' של השעון דלוק כל הזמן, וזה צורך יותר סוללה.';
-      $('bttoggle').textContent = ses.btOff ? 'להשאיר דלוק תמיד' : 'לכבות ולחסוך';
-    }
-    $('dstinfo').textContent = ses.dst === null ? ''
-      : `עכשיו שעון ${ses.dst ? 'קיץ' : 'חורף'}. המעבר בין שעון קיץ לחורף נעשה בשעון לבד.`;
+    document.getElementById('langBtn').textContent = t.lang_btn;
+    document.getElementById('langBtn').lang = lang === 'he' ? 'en' : 'he';
+    document.getElementById('priceAmount').textContent = CONFIG.price;
+    document.getElementById('demo').setAttribute('aria-label', t.demo_label);
+    document.querySelectorAll('.wa-link').forEach((a) => { a.href = waHref(); });
+    renderDemo();
   }
 
-  async function send(bytes) {
-    const data = new Uint8Array(bytes);
-    if (chr.properties.writeWithoutResponse) await chr.writeValueWithoutResponse(data);
-    else await chr.writeValue(data);
-  }
-
-  // Send a command and wait for the clock's answer. Right after connecting, and now and
-  // then later, Bluetooth loses a packet, so try a few times. Resending is safe: the
-  // commands only set values. `make` builds the bytes anew for each try.
-  async function ask(make) {
-    for (let i = 1; i <= 3; i++) {
-      const bytes = make();
-      const reply = new Promise((resolve) => { waitReply = { cmd: bytes[0], resolve }; });
-      await send(bytes);
-      const v = await Promise.race([reply, sleep(2500).then(() => null)]);
-      if (v) return v;
-      waitReply = null;
-      console.warn('No answer from the clock, try', i, bytes);
-    }
-    return null;
-  }
-
-  function onNotify(event) {
-    const dv = event.target.value;
-    const v = Array.from(new Uint8Array(dv.buffer, dv.byteOffset, dv.byteLength));
-    console.log('Clock says:', v);
-    if (waitReply && v[0] === waitReply.cmd) { const w = waitReply; waitReply = null; w.resolve(v); }
-  }
-
-  function applySession(v) {
-    ses = {
-      enable: v[1] === 1, start: v[2], end: v[3],
-      base: v.length > 4 && v[4] < 60 ? v[4] : 0, // minute of the hour sessions start
-      dst: v.length > 5 ? v[5] : null,
-      // 1 = Bluetooth off except after the top button; null = the clock does not offer it
-      btOff: (v.length > 7 && v[7] <= 1) ? v[7] : null,
-    };
-  }
-
-  // `lost` = the clock reported that it lost its time (battery change) and shows --:--
-  async function syncTime(lost) {
-    const v = await ask(() => {
-      const now = new Date();
-      const t = Math.floor(now.getTime() / 1000) - now.getTimezoneOffset() * 60; // local time
-      return [CMD_TIME, t & 255, (t >>> 8) & 255, (t >>> 16) & 255, (t >>> 24) & 255];
-    });
-    const now = new Date();
-    const hhmm = ltr(pad(now.getHours()) + ':' + pad(now.getMinutes()));
-    if (!v) $('timeinfo').textContent = lost
-      ? 'השעון איבד את השעה ועדיין לא כוון. נסו להתחבר שוב.'
-      : 'לא הצלחנו לכוון את השעה בשעון. נסו להתחבר שוב.';
-    else $('timeinfo').innerHTML = lost
-      ? `השעון איבד את השעה (כנראה בגלל החלפת סוללה), ועכשיו היא כוונה מחדש לפי המכשיר הזה (${hhmm}).`
-      : `השעה בשעון כוונה לפי המכשיר הזה (${hhmm}).`;
-  }
-
-  // Connect and find the clock's settings channel. The first attempts often fail on
-  // Windows computers, so retry a few times before giving up.
-  async function openLink() {
-    let lastErr = null;
-    for (let attempt = 1; attempt <= 4; attempt++) {
-      try {
-        if (attempt > 1) setStatus(`מתחבר... (ניסיון ${attempt})`);
-        const server = await device.gatt.connect();
-        const service = await server.getPrimaryService(SERVICE);
-        const c = await service.getCharacteristic(CHAR);
-        c.addEventListener('characteristicvaluechanged', onNotify);
-        await c.startNotifications();
-        return c;
-      } catch (e) {
-        lastErr = e;
-        console.warn('Connect attempt', attempt, 'failed:', e.name, e.message);
-        try { if (device.gatt.connected) device.gatt.disconnect(); } catch (_) {}
-        await sleep(1200);
-      }
-    }
-    throw lastErr;
-  }
-
-  function notInstalled(detail) {
-    setStatus('השעון הזה עדיין לא הוכן כשעון טיפול. פנו למי שנתן לכם אותו.', 'err', detail);
-  }
-
-  function onDisconnected() {
-    console.log('Disconnected', { busy, userEnded });
-    if (busy) return; // a connection attempt is still running and will retry
-    const hadSetting = !!ses;
-    chr = null;
-    ses = null;
-    if (userEnded) setStatus('סיימתם. ההגדרה שמורה בשעון, ואפשר לסגור את הדף.', 'ok');
-    else if (hadSetting) setStatus('החיבור לשעון נותק. ההגדרה האחרונה שמורה בו. כדי לשנות שוב, התחברו מחדש.');
-    render();
-  }
-
-  async function connect() {
-    if (!navigator.bluetooth) { $('nobt').classList.remove('hidden'); return; }
-    userEnded = false;
-    try {
-      setStatus('מחפש את השעון...');
-      device = await navigator.bluetooth.requestDevice({
-        filters: [{ namePrefix: 'BTH_' }, { namePrefix: 'BTE_' }, { namePrefix: 'MJWSD05MMC' }],
-        optionalServices: [SERVICE],
-      });
-    } catch (e) {
-      if (e.name === 'NotFoundError') setStatus('לא נבחר שעון. נסו שוב.', 'err');
-      else setStatus('לא ניתן לחפש את השעון.', 'err', e.name + ': ' + e.message);
-      return;
-    }
-    device.addEventListener('gattserverdisconnected', onDisconnected);
-    busy = true;
-    render();
-    try {
-      setStatus('מתחבר...');
-      chr = await openLink();
-      await sleep(300);
-      const v = await ask(() => [CMD_SESSION]); // ask the clock for its current setting
-      if (!v) throw Object.assign(new Error('the clock did not answer'), { name: 'NoAnswer' });
-      if (v.length < 4) { chr = null; notInstalled('short answer (' + v.length + ')'); return; }
-      applySession(v);
-      await syncTime(v.length > 6 && v[6] === 1);
-      setStatus('מחובר. אפשר לבחור.', 'ok');
-    } catch (e) {
-      console.warn('Connect failed:', e);
-      chr = null;
-      ses = null;
-      if (e.name === 'NotFoundError') notInstalled(e.message);
-      else setStatus('החיבור לשעון לא הצליח. קרבו את השעון, לחצו שוב על הכפתור העליון שלו ונסו שוב.', 'err', e.name + ': ' + e.message);
-    } finally {
-      busy = false;
-      if (!chr) { try { if (device && device.gatt.connected) device.gatt.disconnect(); } catch (_) {} }
-      render();
-    }
-  }
-
-  // base = minute of the hour sessions start (0, 15, 30, 45);
-  // btOff = 1/0, or null for clocks without that setting
-  async function save(enable, start, base, btOff) {
-    if (!chr) return;
-    setStatus('שומר...');
-    try {
-      const v = await ask(() => {
-        const b = [CMD_SESSION, enable ? 1 : 0, start, END_MIN, base];
-        if (btOff !== null && btOff !== undefined) b.push(btOff ? 1 : 0);
-        return b;
-      });
-      if (!v) throw new Error('the clock did not answer');
-      applySession(v);
-      setStatus('נשמר בשעון ✓', 'ok');
-    } catch (e) {
-      setStatus('השמירה לא הצליחה. נסו שוב.', 'err', e.message);
-    }
-    render();
-  }
-
-  $('connect').addEventListener('click', connect);
-  document.querySelectorAll('.choice[data-min]').forEach((b) => {
-    b.addEventListener('click', () => { if (ses) save(true, Number(b.dataset.min), ses.base, ses.btOff); });
-  });
-  document.querySelectorAll('.choice[data-base]').forEach((b) => {
-    b.addEventListener('click', () => { if (ses) save(ses.enable, ses.start, Number(b.dataset.base), ses.btOff); });
-  });
-  $('bttoggle').addEventListener('click', () => {
-    if (ses && ses.btOff !== null) save(ses.enable, ses.start, ses.base, ses.btOff ? 0 : 1);
-  });
-  $('disconnect').addEventListener('click', () => {
-    userEnded = true;
-    if (device && device.gatt.connected) device.gatt.disconnect();
+  document.getElementById('langBtn').addEventListener('click', () => {
+    lang = lang === 'he' ? 'en' : 'he';
+    try { localStorage.setItem('fc-lang', lang); } catch (e) {}
+    apply();
   });
 
-  if (!navigator.bluetooth) $('nobt').classList.remove('hidden');
-  render();
+  if (CONFIG.instagram) {
+    document.getElementById('igLink').href = CONFIG.instagram;
+    document.getElementById('igWrap').classList.remove('hidden');
+  }
+
+  // Demo: a 60-minute hour played in ~12 seconds. Blank until minute 50.
+  const SHOW_FROM = 50, START_H = 14;
+  let minute = 0;
+  const digits = document.getElementById('digits');
+  function renderDemo() {
+    const on = minute >= SHOW_FROM;
+    digits.textContent = START_H + ':' + String(minute).padStart(2, '0');
+    digits.classList.toggle('on', on);
+    document.getElementById('fill').style.width = (minute / 60 * 100) + '%';
+    document.getElementById('demoMin').textContent = T[lang].demo_min.replace('{m}', minute);
+    document.getElementById('demoState').textContent = on ? T[lang].demo_on : T[lang].demo_blank;
+  }
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tick() {
+    let delay = reduce ? 1500 : 180;
+    minute = reduce
+      ? (minute < SHOW_FROM ? (minute === 0 ? 25 : SHOW_FROM) : (minute === SHOW_FROM ? 55 : 0))
+      : (minute + 1) % 60;
+    if (!reduce && minute >= SHOW_FROM) delay = 420;
+    if (!reduce && minute === 0) delay = 1200;
+    renderDemo();
+    setTimeout(tick, delay);
+  }
+
+  apply();
+  setTimeout(tick, 800);
 })();
 </script>
 </body>
