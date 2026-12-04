@@ -177,7 +177,7 @@
   .timeline { width: min(300px, 76vw); margin-top: 8px; }
   .track { position: relative; height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--line) 80%, transparent); overflow: hidden; }
   .track .fill {
-    position: absolute; top: 0; bottom: 0; inset-inline-start: 0; width: 100%;
+    position: absolute; top: 0; bottom: 0; left: 0; width: 100%;
     background: var(--accent); border-radius: 5px; transition: background-color .6s ease;
   }
   .track .fill.end { background: var(--peach); }
@@ -274,6 +274,92 @@
   .gift .ico svg { width: 32px; height: 32px; }
   .gift p { color: var(--text); opacity: .85; }
   @media (max-width: 760px) { .gift { grid-template-columns: 1fr; text-align: start; } }
+
+  /* Setup section: phone + clock demo */
+  .setup-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: center; }
+  @media (max-width: 900px) { .setup-grid { grid-template-columns: 1fr; gap: 32px; } }
+  .setup-sub { color: var(--muted); font-size: 19px; margin: 0 0 22px; }
+  .benefits { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .benefits li { display: flex; gap: 14px; align-items: center; }
+  .benefits .ico { margin: 0; flex: none; width: 46px; height: 46px; border-radius: 14px; }
+  .benefits .ico svg { width: 22px; height: 22px; }
+  .benefits b { display: block; font-size: 18px; }
+  .benefits span:not(.ico) { color: var(--muted); font-size: 16px; }
+  .setup-stage { padding: 22px 18px 20px; gap: 16px; }
+  .sw {
+    align-self: center; background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+    padding: 4px 16px; font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+  .sw b { color: var(--accent-strong); font-size: 17px; direction: ltr; display: inline-block; min-width: 2.6em; }
+  .duo { display: flex; align-items: center; justify-content: center; gap: 10px; direction: ltr; }
+  .phone {
+    width: 178px; aspect-ratio: 9 / 18.5; flex: none; background: #1d2421; border-radius: 30px; padding: 8px;
+    box-shadow: 0 24px 40px -24px rgba(20, 30, 25, .55);
+  }
+  .pscreen { position: relative; width: 100%; height: 100%; border-radius: 23px; overflow: hidden; background: #fbfaf7; direction: rtl; }
+  :lang(en) .pscreen { direction: ltr; }
+  .pv { position: absolute; inset: 0; opacity: 0; transition: opacity .35s ease; }
+  .pv.on { opacity: 1; }
+  .home { background: linear-gradient(170deg, #dfeee7, #fbe9df); padding: 34px 16px; }
+  .apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; direction: ltr; }
+  .apps i { aspect-ratio: 1; border-radius: 12px; position: relative; }
+  .apps i.chrome { background: conic-gradient(from -30deg, #ea4335 0 120deg, #fbbc05 0 240deg, #34a853 0); border-radius: 50%; }
+  .apps i.chrome::before { content: ""; position: absolute; inset: 27%; border-radius: 50%; background: #4285f4; box-shadow: 0 0 0 3px #fff; }
+  .chrome-label { display: block; text-align: center; font-size: 11px; color: #33413a; margin-top: 6px; direction: ltr; }
+  .browser { background: #fbfaf7; }
+  .urlbar {
+    margin: 10px 8px 0; height: 26px; border-radius: 13px; background: #eceae4; display: flex; align-items: center; gap: 6px;
+    padding: 0 10px; font-size: 10.5px; color: #33413a; direction: ltr; overflow: hidden; white-space: nowrap;
+    position: relative; z-index: 2; box-shadow: 0 0 0 10px #fbfaf7;
+  }
+  .lock { width: 7px; height: 8px; border: 1.5px solid #6b7671; border-radius: 2px; flex: none; }
+  .url::after { content: ""; display: inline-block; width: 1px; height: 11px; background: #33413a; vertical-align: -2px; margin-left: 1px; animation: caret 1s steps(1) infinite; }
+  @keyframes caret { 50% { opacity: 0; } }
+  .pagebody { padding: 16px 12px; opacity: 0; transition: opacity .35s ease, transform .5s ease; color: #1d2421; }
+  .pagebody.on { opacity: 1; }
+  .ptitle { font-family: var(--serif); font-weight: 700; font-size: 17px; margin-bottom: 10px; }
+  .pbtn { background: #2d6b5a; color: #fff; border-radius: 10px; padding: 8px; text-align: center; font-weight: 700; font-size: 13px; position: relative; }
+  .pstatus { font-size: 12px; color: #2d6b5a; font-weight: 700; margin-top: 6px; opacity: 0; transition: opacity .3s; }
+  .pstatus.on { opacity: 1; }
+  .pset { margin-top: 10px; opacity: 0; transition: opacity .35s; }
+  .pset.on { opacity: 1; }
+  .plabel { font-size: 11.5px; font-weight: 700; margin: 8px 0 5px; }
+  .pchips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; direction: ltr; }
+  .pchips.five { grid-template-columns: repeat(5, 1fr); }
+  .pchips span { border: 1px solid #e1ddd3; border-radius: 7px; text-align: center; font-size: 11.5px; font-weight: 700; padding: 5px 0; background: #fff; position: relative; transition: background .25s, border-color .25s; }
+  .pchips span.sel { background: #e2eee8; border: 2px solid #2d6b5a; color: #2d6b5a; padding: 4px 0; }
+  .sheet {
+    position: absolute; inset-inline: 0; bottom: 0; background: #fff; border-radius: 16px 16px 0 0; padding: 12px 12px 18px;
+    box-shadow: 0 -10px 24px -14px rgba(0, 0, 0, .4); transform: translateY(105%); transition: transform .35s ease; color: #1d2421;
+  }
+  .sheet.on { transform: none; }
+  .sheet-t { font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+  .dev { border: 1px solid #e1ddd3; border-radius: 8px; padding: 7px 10px; font-size: 12px; direction: ltr; text-align: left; position: relative; }
+  .toast {
+    position: absolute; inset-inline: 12px; top: 48px; z-index: 3; background: #2d6b5a; box-shadow: 0 8px 18px -8px rgba(0, 0, 0, .45); color: #fff; border-radius: 10px;
+    padding: 8px 10px; font-size: 12.5px; font-weight: 700; text-align: center; opacity: 0; transform: translateY(-8px); transition: opacity .3s, transform .3s;
+  }
+  .toast.on { opacity: 1; transform: none; }
+  .tapped::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%;
+    background: rgba(61, 116, 98, .35); animation: tap .55s ease-out forwards; pointer-events: none;
+  }
+  @keyframes tap { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+  .blink { display: flex; gap: 5px; opacity: .25; transition: opacity .4s; }
+  .blink i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .blink.on { opacity: 1; }
+  .blink.on i { animation: pulse 1.2s ease-in-out infinite; }
+  .blink.on i:nth-child(2) { animation-delay: .2s; }
+  .blink.on i:nth-child(3) { animation-delay: .4s; }
+  @keyframes pulse { 50% { transform: scale(1.5); } }
+  .mini-clock { position: relative; flex: none; }
+  .device.small { width: 118px; border-radius: 22px; padding: 12px; gap: 8px; box-shadow: 0 18px 30px -20px rgba(20, 30, 25, .5); }
+  .device.small .screen { border-radius: 9px; }
+  .device.small .device-btns i { width: 22px; height: 4px; }
+  .nub { position: absolute; right: -4px; top: 22px; width: 5px; height: 20px; border-radius: 3px; background: var(--device-btn); }
+  .nub.press { background: var(--peach); box-shadow: 0 0 0 6px color-mix(in srgb, var(--peach) 25%, transparent); }
+  @media (max-width: 400px) { .phone { width: 160px; } .device.small { width: 104px; } }
+  @media (prefers-reduced-motion: reduce) { .pv, .pagebody, .sheet, .toast, .pset, .pstatus { transition: none; } .tapped::after, .blink.on i, .url::after { animation: none; } }
 
   /* FAQ */
   .faq { max-width: 800px; display: grid; gap: 12px; }
@@ -445,17 +531,60 @@
   </section>
 
   <section class="block alt" id="how">
-    <div class="wrap">
-      <div class="sec-head reveal">
+    <div class="wrap setup-grid">
+      <div class="setup-text reveal">
         <h2 data-i18n="how_title"></h2>
-        <p data-i18n="how_sub"></p>
+        <p class="setup-sub" data-i18n="how_sub"></p>
+        <ul class="benefits">
+          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span><div><b data-i18n="b1_t"></b><span data-i18n="b1_p"></span></div></li>
+          <li><span class="ico peach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 8 8 8M16 8l-8 8"/></svg></span><div><b data-i18n="b2_t"></b><span data-i18n="b2_p"></span></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="13" height="10" rx="2"/><path d="M5 18h7"/><rect x="16" y="8" width="6" height="12" rx="1.5"/></svg></span><div><b data-i18n="b3_t"></b><span data-i18n="b3_p"></span></div></li>
+        </ul>
+        <p class="note" data-i18n="how_note"></p>
       </div>
-      <div class="grid3">
-        <div class="card reveal"><span class="step-num">1</span><h3 data-i18n="how1_t"></h3><p data-i18n="how1_p"></p></div>
-        <div class="card reveal"><span class="step-num">2</span><h3 data-i18n="how2_t"></h3><p data-i18n="how2_p"></p></div>
-        <div class="card reveal"><span class="step-num">3</span><h3 data-i18n="how3_t"></h3><p data-i18n="how3_p"></p></div>
+
+      <div class="stage setup-stage reveal" id="setupDemo" role="img">
+        <div class="sw"><span data-i18n="sw_label"></span> <b id="swTime">0:00</b></div>
+        <div class="duo">
+          <div class="phone">
+            <div class="pscreen">
+              <div class="pv home on" id="vHome">
+                <div class="apps">
+                  <i style="background:#7fb7e6"></i><i style="background:#f2c46d"></i><i style="background:#9fd3a8"></i>
+                  <i style="background:#e59a9a"></i><i class="chrome" id="aChrome"></i><i style="background:#b9a7e8"></i>
+                  <i style="background:#8fd0d6"></i><i style="background:#f0b38f"></i><i style="background:#c7c7cc"></i>
+                </div>
+                <span class="chrome-label">Chrome</span>
+              </div>
+              <div class="pv browser" id="vBrowser">
+                <div class="urlbar"><span class="lock"></span><span class="url" id="url"></span></div>
+                <div class="pagebody" id="pageBody">
+                  <div class="ptitle" data-i18n="ph_title"></div>
+                  <div class="pbtn" id="pConnect" data-i18n="ph_connect"></div>
+                  <div class="pstatus" id="pStatus" data-i18n="ph_ok"></div>
+                  <div class="pset" id="pSet">
+                    <div class="plabel" data-i18n="ph_q1"></div>
+                    <div class="pchips" id="cStart"><span>:00</span><span>:15</span><span>:30</span><span>:45</span></div>
+                    <div class="plabel" data-i18n="ph_q2"></div>
+                    <div class="pchips five" id="cBlank"><span>30</span><span>35</span><span>40</span><span>45</span><span>50</span></div>
+                  </div>
+                </div>
+                <div class="sheet" id="sheet"><div class="sheet-t" data-i18n="ph_pick"></div><div class="dev" id="dev">BTH_6A2F</div></div>
+                <div class="toast" id="toast" data-i18n="ph_saved"></div>
+              </div>
+            </div>
+          </div>
+          <div class="blink" id="blink" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="mini-clock">
+            <div class="device small">
+              <div class="screen"><span class="digits"></span></div>
+              <div class="device-btns" aria-hidden="true"><i></i><i></i></div>
+            </div>
+            <span class="nub" id="nub"></span>
+          </div>
+        </div>
+        <p class="narration" id="setupCap"></p>
       </div>
-      <p class="note reveal" data-i18n="how_note"></p>
     </div>
   </section>
 
@@ -562,8 +691,8 @@
       _wa: 'היי, אשמח לשמוע על Flow Clock',
       _wa_gift: 'היי, אשמח להזמין Flow Clock כמתנה',
       lang_btn: 'English',
-      nav_how: 'איך זה עובד', nav_who: 'למי זה מתאים', nav_price: 'מחיר', nav_faq: 'שאלות',
-      cta_short: 'וואטסאפ', cta_wa: 'לפרטים בוואטסאפ', cta_how: 'איך זה עובד', cta_order: 'להזמנה בוואטסאפ', cta_gift: 'להזמנת מתנה',
+      nav_how: 'הגדרה בחצי דקה', nav_who: 'למי זה מתאים', nav_price: 'מחיר', nav_faq: 'שאלות',
+      cta_short: 'וואטסאפ', cta_wa: 'לפרטים בוואטסאפ', cta_how: 'הגדרה בחצי דקה', cta_order: 'להזמנה בוואטסאפ', cta_gift: 'להזמנת מתנה',
       hero_eyebrow: 'שעון למטפלים, נוצר על ידי מטפלים',
       hero_title: '<span class="flow" lang="en">FLOW</span> בטיפול,<br>עד שמגיע הזמן לסיים',
       hero_lead: 'Flow Clock הוא שעון קטן שהמסך שלו נשאר ריק רוב הטיפול, ומציג את השעה רק בדקות האחרונות. <strong>לכל מי שסובלת משעון מול העיניים שמפריע במהלך הטיפול – מצאנו פתרון.</strong>',
@@ -578,10 +707,21 @@
       prob1_t: 'קשובה לרגע, לא לשעון', prob1_p: 'אנחנו לא רוצות להיות קשובות כל הזמן לזמן. אנחנו רוצות להיות קשובות לרגע הנוכחי, למה שקורה עכשיו בחדר. כשהשעון לא מושך את תשומת הלב, נשאר יותר מקום להקשבה, וזה ניכר במענה הטיפולי.',
       prob2_t: 'מטופלים שמים לב', prob2_p: 'מבט חטוף לשעון נקלט, ולפעמים נחווה כחוסר עניין או כרצון לסיים. ושעון גלוי גורם לחלק מהמטופלים לספור דקות במקום להיות בחדר.',
       prob3_t: 'ובכל זאת צריך לסיים בזמן', prob3_p: 'כשהטיפולים צמודים זה לזה, צריך לדעת מתי מתקרבים לסוף, בלי לחשב ובלי לנחש.',
-      how_title: 'איך זה עובד', how_sub: 'הגדרה חד־פעמית של חצי דקה, ומשם השעון עושה את השאר בכל טיפול.',
-      how1_t: 'מגיע מוכן', how1_p: 'השעון מגיע מכוון לשעה הנכונה. כדי לקבוע מתי הטיפולים מתחילים, לוחצים לחיצה ארוכה אחת על הכפתור בתחילת טיפול, ומשם השעון סופר מאותה דקה בכל שעה.',
-      how2_t: 'רוצה לשנות? בקלות', how2_p: 'את דקת ההתחלה ואת משך הזמן שהמסך נשאר ריק אפשר לשנות מהטלפון או מהמחשב, כולל Mac, בלי להוריד אפליקציה. ההגדרה נשמרת בשעון. (לא נתמך באייפון.)',
-      how3_t: 'השעה מופיעה לקראת הסוף', how3_p: 'כשמגיע הזמן, השעה מופיעה בשקט ונשארת עד סוף השעה. אחר כך המסך מתרוקן לקראת הטיפול הבא.',
+      how_title: 'רוצה לשנות? חצי דקה, מהטלפון או מהמחשב',
+      how_sub: 'את שעת התחלת הטיפול ואת משך הזמן שהמסך כבוי משנים דרך אתר פשוט. ההגדרה נשמרת בשעון, ולא צריך לחזור עליה.',
+      b1_t: 'לוקח חצי דקה', b1_p: 'נכנסים, מתחברים, בוחרים. זהו.',
+      b2_t: 'בלי אפליקציה', b2_p: 'לא מורידים ולא מתקינים כלום. רק Google Chrome.',
+      b3_t: 'מהמחשב או מהטלפון', b3_p: 'Windows, Mac או אנדרואיד. באייפון עדיין לא נתמך.',
+      sw_label: 'זמן:',
+      ph_title: 'שעון טיפול', ph_connect: 'התחברות לשעון', ph_ok: 'מחובר לשעון ✓',
+      ph_q1: 'באיזו דקה מתחילים הטיפולים?', ph_q2: 'כמה דקות להשאיר את המסך ריק?',
+      ph_pick: 'בחרו את השעון:', ph_saved: 'נשמר בשעון ✓',
+      cap1: 'פותחים את Google Chrome',
+      cap2: 'נכנסים לדף ההגדרות של השעון',
+      cap3: 'לחיצה קצרה על הכפתור העליון בשעון,<br>ואז "התחברות לשעון"',
+      cap4: 'בוחרים מתי הטיפולים מתחילים<br>וכמה זמן המסך כבוי',
+      cap5: 'זהו. ההגדרה נשמרה בשעון,<br>בפחות מחצי דקה.',
+      setup_label: 'הדגמה: פותחים את כרום בטלפון, נכנסים לדף ההגדרות, מתחברים לשעון ובוחרים שעת התחלה ומשך, בפחות מחצי דקה.',
       how_note: 'צריכה להציץ באמצע? לחיצה קצרה על הכפתור מציגה את השעה לכמה שניות.',
       feat_title: 'פשוט. יעיל. בלי התעסקות.',
       f1_t: 'מוכן מהקופסה', f1_p: 'מגיע מכוון. הגדרה חד־פעמית של חצי דקה, בלי אפליקציה ובלי התעסקויות מיותרות.',
@@ -598,7 +738,7 @@
       del_pickup: '<b>איסוף עצמי בחינם</b> מהרצליה או מאוניברסיטת בר־אילן.',
       del_ship: '<b>משלוח עד הבית ב-₪20</b> לרעננה, כפר סבא, תל אביב, גבעת שמואל, רמת גן וקריית אונו.',
       inc1: 'שעון מוכן ומכוון', inc2: 'סוללה מותקנת', inc3: 'כרטיס הוראות קצר', inc4: 'עזרה בהגדרה בוואטסאפ',
-      price_multi: 'רוצה כמה שעונים לקליניקה משותפת? כתבי לנו ונתאים הצעה.',
+      price_multi: 'מעוניינים בכמה שעונים לקליניקה משותפת? כתבו לנו ונתאים הצעה.',
       faq_title: 'שאלות נפוצות',
       q1: 'המטופלים יכולים לראות את השעון?', a1: 'אפשר להעמיד את השעון איפה שנוח לך, גם מול המטופלים. רוב הזמן המסך ריק, כך שאין שם שעה לעקוב אחריה.',
       q2: 'מכשירים מתאימים', a2: 'השעון עצמו לא צריך שום מכשיר: הוא מגיע מוכן, ואת דקת ההתחלה קובעים בלחיצה על הכפתור. כדי לשנות הגדרות נוספות אפשר להשתמש בכרום או באדג׳ במחשב (Windows או Mac) או בטלפון אנדרואיד, בלי להוריד אפליקציה. באייפון זה עדיין לא נתמך.',
@@ -617,8 +757,8 @@
       _wa: "Hi, I'd like to hear about Flow Clock",
       _wa_gift: "Hi, I'd like to order Flow Clock as a gift",
       lang_btn: 'עברית',
-      nav_how: 'How it works', nav_who: "Who it's for", nav_price: 'Price', nav_faq: 'FAQ',
-      cta_short: 'WhatsApp', cta_wa: 'Ask on WhatsApp', cta_how: 'How it works', cta_order: 'Order on WhatsApp', cta_gift: 'Order as a gift',
+      nav_how: '30-second setup', nav_who: "Who it's for", nav_price: 'Price', nav_faq: 'FAQ',
+      cta_short: 'WhatsApp', cta_wa: 'Ask on WhatsApp', cta_how: '30-second setup', cta_order: 'Order on WhatsApp', cta_gift: 'Order as a gift',
       hero_eyebrow: 'A clock for therapists, made by therapists',
       hero_title: 'In <span class="flow">flow</span> in the session,<br>until it’s time to end',
       hero_lead: 'Flow Clock is a small clock whose screen stays blank for most of the session and shows the time only in the last minutes. <strong>For anyone bothered by a clock in sight during sessions – we found a solution.</strong>',
@@ -633,10 +773,21 @@
       prob1_t: 'Attuned to the moment, not the clock', prob1_p: 'We don’t want to be attending to time all session. We want to be attuned to the present moment, to what is happening in the room now. When the clock stops pulling at your attention, there is more room to listen, and it shows in your therapeutic response.',
       prob2_t: 'Clients notice', prob2_p: 'A quick look at a clock gets noticed, and can feel like boredom or a wish to wrap up. And a visible clock leads some clients to count minutes instead of being in the room.',
       prob3_t: 'You still have to end on time', prob3_p: 'With back-to-back sessions you need to know when the end is near, without counting or guessing.',
-      how_title: 'How it works', how_sub: 'A one-time, 30-second setup. After that the clock does the rest every session.',
-      how1_t: 'Arrives ready', how1_p: 'The clock arrives set to the right time. To set when sessions start, give the button one long press as a session begins, and it counts from that minute every hour.',
-      how2_t: 'Want to change it? Easy', how2_p: 'The start minute and how long the screen stays blank can be changed from your phone or computer, Mac included, with no app to download. The setting is saved in the clock. (Not supported on iPhone.)',
-      how3_t: 'The time appears near the end', how3_p: 'When the time comes, the time quietly appears and stays until the end of the hour. Then the screen clears for the next session.',
+      how_title: 'Want to change it? 30 seconds, from phone or computer',
+      how_sub: 'The session start time and how long the screen stays blank are changed through a simple website. The setting is saved in the clock, so you only do it once.',
+      b1_t: 'Takes 30 seconds', b1_p: 'Open, connect, choose. Done.',
+      b2_t: 'No app', b2_p: 'Nothing to download or install. Just Google Chrome.',
+      b3_t: 'Computer or phone', b3_p: 'Windows, Mac or Android. Not supported on iPhone yet.',
+      sw_label: 'Time:',
+      ph_title: 'Session clock', ph_connect: 'Connect to clock', ph_ok: 'Connected ✓',
+      ph_q1: 'What minute do sessions start?', ph_q2: 'Minutes to keep the screen blank?',
+      ph_pick: 'Choose your clock:', ph_saved: 'Saved to the clock ✓',
+      cap1: 'Open Google Chrome',
+      cap2: 'Go to the clock’s settings page',
+      cap3: 'A short press on the clock’s top button,<br>then "Connect to clock"',
+      cap4: 'Choose when sessions start<br>and how long the screen stays blank',
+      cap5: 'Done. The setting is saved in the clock,<br>in under 30 seconds.',
+      setup_label: 'Demo: open Chrome on a phone, go to the settings page, connect to the clock and choose the start time and blank period, in under 30 seconds.',
       how_note: 'Need a peek in the middle? A short press on the button shows the time for a few seconds.',
       feat_title: 'Simple. Efficient. No fuss.',
       f1_t: 'Ready out of the box', f1_p: 'Arrives set up. A one-time, 30-second setup, with no app and nothing extra to deal with.',
@@ -757,6 +908,8 @@
     document.getElementById('priceAmount').textContent = CONFIG.price;
     document.getElementById('oldPrice').textContent = CONFIG.oldPrice;
     document.getElementById('demo').setAttribute('aria-label', t.demo_label);
+    document.getElementById('setupDemo').setAttribute('aria-label', t.setup_label);
+    if (typeof renderSetupCap === 'function' && sd) renderSetupCap();
     document.querySelectorAll('.wa-link').forEach((a) => { a.href = waHref(a.dataset.wa); });
     renderDemo();
   }
@@ -772,6 +925,88 @@
     document.getElementById('igWrap').classList.remove('hidden');
   }
 
+  // ----- Setup demo: phone + clock -----
+  // Chrome opens, the settings address is typed, the clock's top button is pressed,
+  // the phone connects, a start minute and a blank period are chosen, and it is saved.
+  // The stopwatch shows the real-world time this takes (scaled), under 30 seconds.
+  const sd = {
+    home: document.getElementById('vHome'), browser: document.getElementById('vBrowser'),
+    chrome: document.getElementById('aChrome'), url: document.getElementById('url'),
+    body: document.getElementById('pageBody'), connect: document.getElementById('pConnect'),
+    status: document.getElementById('pStatus'), set: document.getElementById('pSet'),
+    sheet: document.getElementById('sheet'), dev: document.getElementById('dev'),
+    toast: document.getElementById('toast'), nub: document.getElementById('nub'),
+    link: document.getElementById('blink'), cap: document.getElementById('setupCap'),
+    sw: document.getElementById('swTime'),
+    start: [...document.querySelectorAll('#cStart span')], blank: [...document.querySelectorAll('#cBlank span')],
+  };
+  const ADDRESS = 'flowclock-il.github.io/setup';
+  let capKey = 'cap1', swOn = false, swStart = 0, swShown = 0;
+  const SW_SCALE = 2.1; // demo seconds -> real-life seconds
+
+  function renderSetupCap() { sd.cap.innerHTML = T[lang][capKey]; }
+  async function setCap(key) {
+    if (!reduce) { sd.cap.classList.add('fade'); await sleep(300); }
+    capKey = key; renderSetupCap(); sd.cap.classList.remove('fade');
+  }
+  async function tap(el) {
+    if (!reduce) { el.classList.remove('tapped'); void el.offsetWidth; el.classList.add('tapped'); }
+    await sleep(reduce ? 200 : 450);
+    el.classList.remove('tapped');
+  }
+  function swTick() {
+    if (swOn) swShown = (performance.now() - swStart) / 1000 * SW_SCALE;
+    const s = Math.floor(swShown);
+    sd.sw.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    requestAnimationFrame(swTick);
+  }
+  function resetSetup() {
+    sd.home.classList.add('on'); sd.browser.classList.remove('on');
+    sd.url.textContent = ''; sd.body.classList.remove('on'); sd.body.style.transform = '';
+    sd.status.classList.remove('on'); sd.set.classList.remove('on');
+    sd.sheet.classList.remove('on'); sd.toast.classList.remove('on');
+    sd.link.classList.remove('on'); sd.nub.classList.remove('press');
+    sd.start.concat(sd.blank).forEach((c) => c.classList.remove('sel'));
+    swShown = 0; swOn = false;
+  }
+  async function runSetup() {
+    for (;;) {
+      resetSetup();
+      await setCap('cap1');
+      await sleep(900);
+      swStart = performance.now(); swOn = true;
+      await tap(sd.chrome);
+      sd.home.classList.remove('on'); sd.browser.classList.add('on');
+      await sleep(400);
+      await setCap('cap2');
+      if (reduce) { sd.url.textContent = ADDRESS; await sleep(1200); }
+      else for (let i = 1; i <= ADDRESS.length; i++) { sd.url.textContent = ADDRESS.slice(0, i); await sleep(45); }
+      await sleep(250);
+      sd.body.classList.add('on');
+      await sleep(700);
+      await setCap('cap3');
+      sd.nub.classList.add('press'); await sleep(900); sd.nub.classList.remove('press');
+      await tap(sd.connect);
+      sd.sheet.classList.add('on'); await sleep(700);
+      await tap(sd.dev);
+      sd.sheet.classList.remove('on');
+      sd.status.classList.add('on'); sd.link.classList.add('on');
+      await sleep(700);
+      await setCap('cap4');
+      sd.set.classList.add('on');
+      { // scroll the phone page just enough to show both rows of choices
+        const over = sd.set.getBoundingClientRect().bottom - sd.body.parentElement.getBoundingClientRect().bottom + 12;
+        if (over > 0) sd.body.style.transform = 'translateY(' + (-over) + 'px)';
+      }
+      await sleep(600);
+      await tap(sd.start[0]); sd.start[0].classList.add('sel'); await sleep(450);
+      await tap(sd.blank[3]); sd.blank[3].classList.add('sel'); await sleep(350);
+      sd.toast.classList.add('on'); swOn = false;
+      await setCap('cap5');
+      await sleep(3800);
+    }
+  }
+
   // Reveal sections as they scroll into view.
   const items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
@@ -785,6 +1020,8 @@
 
   apply();
   run();
+  runSetup();
+  requestAnimationFrame(swTick);
 })();
 </script>
 </body>
