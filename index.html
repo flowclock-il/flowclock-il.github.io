@@ -6,8 +6,14 @@
 <title>Flow Clock | שעון לחדר הטיפול</title>
 <meta name="description" content="Flow Clock: שעון למטפלים, נוצר על ידי מטפלים. המסך ריק רוב הטיפול, והשעה מופיעה רק כשמתקרב הזמן לסיים.">
 <meta property="og:title" content="Flow Clock | שעון לחדר הטיפול">
-<meta property="og:description" content="FLOW בטיפול, עד שמגיע הזמן לסיים. שעון שהמסך שלו ריק רוב הטיפול ומציג את השעה רק לקראת הסוף.">
+<meta property="og:description" content="שעון למטפלים: המסך ריק רוב הטיפול, והשעה מופיעה רק בדקות האחרונות. לבד, בכל שעה. מחיר השקה ₪99.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://flowclock-il.github.io/">
+<meta property="og:image" content="https://flowclock-il.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="he_IL">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#faf6ef">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='6' width='52' height='52' rx='14' fill='%233d7462'/%3E%3Crect x='16' y='18' width='32' height='22' rx='4' fill='%23ffffff'/%3E%3Crect x='22' y='46' width='20' height='4' rx='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -123,6 +129,24 @@
   .hero::after { width: 460px; height: 460px; background: var(--peach-soft); bottom: -160px; inset-inline-start: -120px; }
   .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
   @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; gap: 44px; } .hero { padding-top: 44px; } }
+  /* On phones, show the clock right after the explanation, before the buttons */
+  @media (max-width: 900px) {
+    .hero-grid { gap: 0; }
+    .hero-text { display: contents; }
+    .hero-text > .pill { order: 1; justify-self: start; }
+    .hero-text > h1 { order: 2; }
+    .hero-text > .lead { order: 3; margin-bottom: 26px; }
+    .hero-grid > .stage { order: 4; margin-bottom: 28px; }
+    .hero-text > .cta-row { order: 5; }
+    .hero-text > .price-chip { order: 6; }
+  }
+  @media (max-width: 600px) {
+    .lead { font-size: 18px; }
+    .hero .stage { padding: 26px 18px 20px; gap: 16px; }
+    .hero .device { width: 200px; border-radius: 28px; padding: 20px; }
+    .hero .digits { font-size: 50px; }
+    .hero .narration { font-size: 17px; }
+  }
   .pill {
     display: inline-flex; align-items: center; gap: 8px;
     background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
@@ -192,6 +216,24 @@
   }
   .narration.fade { opacity: 0; }
   @media (prefers-reduced-motion: reduce) { .digits, .narration, .track .fill { transition: none; } }
+
+  /* The hourly rhythm */
+  .rhythm-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; counter-reset: step; }
+  @media (max-width: 900px) { .rhythm-steps { grid-template-columns: 1fr; gap: 14px; } }
+  .rhythm-steps li { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  @media (max-width: 900px) { .rhythm-steps li { flex-direction: row; align-items: center; } }
+  .rhythm-steps .t { display: block; font-family: var(--serif); font-weight: 700; font-size: 22px; margin-bottom: 4px; }
+  .rhythm-steps .t bdi { color: var(--accent); }
+  .rhythm-steps li.end .t bdi { color: var(--peach); }
+  .rhythm-steps p { margin: 0; color: var(--muted); font-size: 16.5px; }
+  .mini { flex: none; width: 86px; aspect-ratio: 1; background: var(--device); border: 1px solid var(--device-edge); border-radius: 20px; padding: 10px; display: flex; flex-direction: column; gap: 7px; box-shadow: var(--shadow-sm); }
+  .mini .scr { flex: 1; background: var(--screen); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: "Assistant", sans-serif; font-weight: 800; font-size: 21px; color: var(--screen-ink); direction: ltr; font-variant-numeric: tabular-nums; box-shadow: inset 0 1px 4px rgba(0, 0, 0, .08); }
+  .mini .scr.zz { font-size: 13px; font-weight: 700; color: color-mix(in srgb, var(--screen-ink) 35%, transparent); letter-spacing: .1em; }
+  .mini .b { display: flex; justify-content: center; gap: 6px; }
+  .mini .b i { width: 16px; height: 3px; border-radius: 2px; background: var(--device-btn); }
+  .rhythm-foot { margin: 30px 0 0; padding: 18px 22px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); font-size: 17px; }
+  .rhythm-foot b { color: var(--accent-strong); }
+  .rhythm-foot a { color: var(--accent-strong); font-weight: 700; }
 
   /* Sections */
   section.block { padding: 84px 0; }
@@ -424,7 +466,7 @@
     </a>
     <nav class="links" aria-label="ניווט">
       <a href="#price" data-i18n="nav_price"></a>
-      <a href="#how" data-i18n="nav_how"></a>
+      <a href="#rhythm" data-i18n="nav_how"></a>
       <a href="#who" data-i18n="nav_who"></a>
       <a href="#faq" data-i18n="nav_faq"></a>
     </nav>
@@ -441,7 +483,7 @@
 
   <section class="hero">
     <div class="wrap hero-grid">
-      <div>
+      <div class="hero-text">
         <p class="pill" data-i18n="hero_eyebrow"></p>
         <h1 data-i18n="hero_title"></h1>
         <p class="lead" data-i18n="hero_lead"></p>
@@ -450,7 +492,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
             <span data-i18n="cta_wa"></span>
           </a>
-          <a class="btn btn-ghost" href="#how" data-i18n="cta_how"></a>
+          <a class="btn btn-ghost" href="#rhythm" data-i18n="cta_how"></a>
         </div>
         <p class="price-chip" data-i18n="hero_price"></p>
       </div>
@@ -468,6 +510,21 @@
         </div>
         <p class="narration" id="narration" aria-live="off"></p>
       </div>
+    </div>
+  </section>
+
+  <section class="block" id="rhythm">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 data-i18n="rh_title"></h2>
+        <p data-i18n="rh_sub"></p>
+      </div>
+      <ol class="rhythm-steps">
+        <li class="card reveal"><span class="mini" aria-hidden="true"><span class="scr zz">&nbsp;</span><span class="b"><i></i><i></i></span></span><div><span class="t" data-i18n="rh1_t"></span><p data-i18n="rh1_p"></p></div></li>
+        <li class="card reveal"><span class="mini" aria-hidden="true"><span class="scr zz">&nbsp;</span><span class="b"><i></i><i></i></span></span><div><span class="t" data-i18n="rh2_t"></span><p data-i18n="rh2_p"></p></div></li>
+        <li class="card reveal end"><span class="mini" aria-hidden="true"><span class="scr">16:40</span><span class="b"><i></i><i></i></span></span><div><span class="t" data-i18n="rh3_t"></span><p data-i18n="rh3_p"></p></div></li>
+      </ol>
+      <p class="rhythm-foot reveal" data-i18n="rh_foot"></p>
     </div>
   </section>
 
@@ -627,6 +684,7 @@
     <div class="wrap">
       <div class="sec-head reveal"><h2 data-i18n="faq_title"></h2></div>
       <div class="faq">
+        <details><summary data-i18n="q0"></summary><p data-i18n="a0"></p></details>
         <details><summary data-i18n="q1"></summary><p data-i18n="a1"></p></details>
         <details><summary data-i18n="q2"></summary><p data-i18n="a2"></p></details>
         <details><summary data-i18n="q3"></summary><p data-i18n="a3"></p></details>
@@ -691,17 +749,25 @@
       _wa: 'היי, אשמח לשמוע על Flow Clock',
       _wa_gift: 'היי, אשמח להזמין Flow Clock כמתנה',
       lang_btn: 'English',
-      nav_how: 'הגדרה בחצי דקה', nav_who: 'למי זה מתאים', nav_price: 'מחיר', nav_faq: 'שאלות',
-      cta_short: 'וואטסאפ', cta_wa: 'לפרטים בוואטסאפ', cta_how: 'הגדרה בחצי דקה', cta_order: 'להזמנה בוואטסאפ', cta_gift: 'להזמנת מתנה',
+      nav_how: 'איך זה עובד', nav_who: 'למי זה מתאים', nav_price: 'מחיר', nav_faq: 'שאלות',
+      cta_short: 'וואטסאפ', cta_wa: 'לפרטים בוואטסאפ', cta_how: 'איך זה עובד?', cta_order: 'להזמנה בוואטסאפ', cta_gift: 'להזמנת מתנה',
       hero_eyebrow: 'שעון למטפלים, נוצר על ידי מטפלים',
       hero_title: '<span class="flow" lang="en">FLOW</span> בטיפול,<br>עד שמגיע הזמן לסיים',
-      hero_lead: 'Flow Clock הוא שעון קטן שהמסך שלו נשאר ריק רוב הטיפול, ומציג את השעה רק בדקות האחרונות. <strong>לכל מי שסובלת משעון מול העיניים שמפריע במהלך הטיפול – מצאנו פתרון.</strong>',
+      hero_lead: 'Flow Clock הוא שעון קטן שהמסך שלו נשאר ריק רוב הטיפול, ומציג את השעה רק בדקות האחרונות. לבד, בכל טיפול מחדש. <strong>לכל מי שסובלת משעון מול העיניים שמפריע במהלך הטיפול – מצאנו פתרון.</strong>',
       hero_price: 'מחיר השקה: <s>{old}</s> <b>{price}</b>',
       demo_min: 'דקה {m} בטיפול', demo_blank: 'המסך ריק', demo_on: 'השעה מופיעה',
       demo_label: 'הדגמה: הטיפול מתחיל ב-16:00 והמסך נכבה. ב-16:40 השעון נדלק ומציג את השעה עד סוף הטיפול.',
       nar_start: 'נניח שהטיפול מתחיל בשעה 16:00.<br>בשעה זו השעון ייכבה.',
       nar_on: 'וכעת, בדקות האחרונות לטיפול, השעון נדלק,<br>להזכיר לנו שהטיפול בקרוב יסתיים.',
+      nar_repeat: 'ב-17:00 המסך נכבה שוב, לקראת הטיפול הבא.<br>הכול קורה לבד, בלי ללחוץ על כלום.',
+      demo_next: 'הטיפול הבא',
       nar_end: 'ועכשיו תוכלי להיות ב-<span lang="en">FLOW</span> בטיפול.<br>בלי לחשוב על הזמן, עד שזה הזמן לסיים.',
+      rh_title: 'ככה זה עובד: כל שעה, לבד',
+      rh_sub: 'השעון עובד לפי הקצב של יום טיפולים. בכל שעה, בדקה שבה הטיפולים מתחילים, הוא מתחיל מחדש. לא צריך ללחוץ על כלום בכל טיפול.',
+      rh1_t: '<bdi dir="ltr">16:00</bdi> הטיפול מתחיל', rh1_p: 'המסך נכבה מעצמו. אין שעה מול העיניים, לא שלך ולא של המטופל.',
+      rh2_t: '40 דקות של שקט', rh2_p: 'הזמן עובר בלי מבטים לשעון. כל הקשב נשאר בחדר.',
+      rh3_t: '<bdi dir="ltr">16:40</bdi> השעה מופיעה', rh3_p: 'עד סוף הטיפול רואים את השעה, כדי לסיים בזמן. ב-17:00 המסך נכבה שוב לקראת הטיפול הבא.',
+      rh_foot: '<b>הדקות גמישות:</b> אפשר שהטיפולים יתחילו ב-:30, או שהשעה תופיע אחרי 45 דקות. השעון מגיע מוכן, ו<a href="#how">שינוי לוקח חצי דקה</a>.',
       prob_title: 'מבט אל השעון לא עובר בשקט',
       prob_sub: 'כל מטפלת מכירה את זה: צריך לדעת מה השעה, אבל לא רוצים שהזמן ייכנס לחדר.',
       prob1_t: 'קשובה לרגע, לא לשעון', prob1_p: 'אנחנו לא רוצות להיות קשובות כל הזמן לזמן. אנחנו רוצות להיות קשובות לרגע הנוכחי, למה שקורה עכשיו בחדר. כשהשעון לא מושך את תשומת הלב, נשאר יותר מקום להקשבה, וזה ניכר במענה הטיפולי.',
@@ -711,7 +777,7 @@
       how_sub: 'את שעת התחלת הטיפול ואת משך הזמן שהמסך כבוי משנים דרך אתר פשוט. ההגדרה נשמרת בשעון, ולא צריך לחזור עליה.',
       b1_t: 'לוקח חצי דקה', b1_p: 'נכנסים, מתחברים, בוחרים. זהו.',
       b2_t: 'בלי אפליקציה', b2_p: 'לא מורידים ולא מתקינים כלום. רק Google Chrome.',
-      b3_t: 'מהמחשב או מהטלפון', b3_p: 'Windows, Mac או אנדרואיד. באייפון עדיין לא נתמך.',
+      b3_t: 'מהמחשב או מהטלפון', b3_p: 'Windows, Mac או אנדרואיד. יש לך רק אייפון? השעון מגיע מוכן, ואת דקת ההתחלה משנים בכפתור שלו.',
       sw_label: 'זמן:',
       ph_title: 'שעון טיפול', ph_connect: 'התחברות לשעון', ph_ok: 'מחובר לשעון ✓',
       ph_q1: 'באיזו דקה מתחילים הטיפולים?', ph_q2: 'כמה דקות להשאיר את המסך ריק?',
@@ -740,9 +806,10 @@
       inc1: 'שעון מוכן ומכוון', inc2: 'סוללה מותקנת', inc3: 'כרטיס הוראות קצר', inc4: 'עזרה בהגדרה בוואטסאפ',
       price_multi: 'מעוניינים בכמה שעונים לקליניקה משותפת? כתבו לנו ונתאים הצעה.',
       faq_title: 'שאלות נפוצות',
+      q0: 'צריך ללחוץ על משהו בכל טיפול?', a0: 'לא. השעון עובד לבד, כל שעה: בדקה שבה הטיפולים מתחילים (למשל בשעה עגולה) המסך נכבה, ואחרי 40 דקות השעה מופיעה עד סוף הטיפול. ככה כל היום, בלי ללחוץ על כלום.',
       q1: 'המטופלים יכולים לראות את השעון?', a1: 'אפשר להעמיד את השעון איפה שנוח לך, גם מול המטופלים. רוב הזמן המסך ריק, כך שאין שם שעה לעקוב אחריה.',
       q2: 'מכשירים מתאימים', a2: 'השעון עצמו לא צריך שום מכשיר: הוא מגיע מוכן, ואת דקת ההתחלה קובעים בלחיצה על הכפתור. כדי לשנות הגדרות נוספות אפשר להשתמש בכרום או באדג׳ במחשב (Windows או Mac) או בטלפון אנדרואיד, בלי להוריד אפליקציה. באייפון זה עדיין לא נתמך.',
-      q3: 'מה אם שעות הטיפולים שלי משתנות?', a3: 'בתחילת הטיפול לוחצים לחיצה ארוכה על הכפתור, ומאותו רגע השעון סופר מהדקה הזאת. זהו.',
+      q3: 'מה אם שעות הטיפולים שלי משתנות?', a3: 'השעון סופר לפי דקה קבועה בכל שעה. אם הטיפולים שלך מתחילים, למשל, ב-:30, מספיק פעם אחת להחזיק את הכפתור 5 שניות בתחילת טיפול, ומאז כל הטיפולים נספרים מהדקה הזאת. אפשר גם לבחור את הדקה בדף ההגדרות.',
       q4: 'צריך לכוון משהו במעבר לשעון קיץ או חורף?', a4: 'לא. השעון מסונכרן מראש עם שינויי השעון, ולא דורש שום תחזוקה שוטפת.',
       q5: 'מה קורה כשמחליפים סוללה?', a5: 'הסוללה מחזיקה לפחות שלוש שנים. כשמחליפים אותה, ההגדרות נשמרות. את השעה מכוונים שוב בחיבור קצר מהטלפון או מהמחשב, ואפשר גם לשלוח לנו הודעה ונעזור.',
       q6: 'אפשר לשנות כמה זמן המסך ריק?', a6: 'כן, בין 30 ל-50 דקות. אפשר גם להציג את השעה כל הזמן, למשל בימים שבהם השעון משמש כשעון רגיל.',
@@ -757,17 +824,25 @@
       _wa: "Hi, I'd like to hear about Flow Clock",
       _wa_gift: "Hi, I'd like to order Flow Clock as a gift",
       lang_btn: 'עברית',
-      nav_how: '30-second setup', nav_who: "Who it's for", nav_price: 'Price', nav_faq: 'FAQ',
-      cta_short: 'WhatsApp', cta_wa: 'Ask on WhatsApp', cta_how: '30-second setup', cta_order: 'Order on WhatsApp', cta_gift: 'Order as a gift',
+      nav_how: 'How it works', nav_who: "Who it's for", nav_price: 'Price', nav_faq: 'FAQ',
+      cta_short: 'WhatsApp', cta_wa: 'Ask on WhatsApp', cta_how: 'How does it work?', cta_order: 'Order on WhatsApp', cta_gift: 'Order as a gift',
       hero_eyebrow: 'A clock for therapists, made by therapists',
       hero_title: 'In <span class="flow">flow</span> in the session,<br>until it’s time to end',
-      hero_lead: 'Flow Clock is a small clock whose screen stays blank for most of the session and shows the time only in the last minutes. <strong>For anyone bothered by a clock in sight during sessions – we found a solution.</strong>',
+      hero_lead: 'Flow Clock is a small clock whose screen stays blank for most of the session and shows the time only in the last minutes. By itself, every session. <strong>For anyone bothered by a clock in sight during sessions – we found a solution.</strong>',
       hero_price: 'Launch price: <s>{old}</s> <b>{price}</b>',
       demo_min: 'Minute {m} of the session', demo_blank: 'Screen blank', demo_on: 'Time appears',
       demo_label: 'Demo: the session starts at 16:00 and the screen goes blank. At 16:40 the clock turns on and shows the time until the session ends.',
       nar_start: 'Say the session starts at 16:00.<br>At that moment the clock goes blank.',
       nar_on: 'And now, in the last minutes of the session, the clock turns on,<br>to remind us the session will end soon.',
+      nar_repeat: 'At 17:00 the screen goes blank again, for the next session.<br>It all happens by itself, nothing to press.',
+      demo_next: 'Next session',
       nar_end: 'Now you can stay in flow in the session.<br>No thinking about time, until it’s time to end.',
+      rh_title: 'How it works: every hour, by itself',
+      rh_sub: 'The clock follows the rhythm of a day of sessions. Every hour, at the minute your sessions start, it starts over. Nothing to press in each session.',
+      rh1_t: '<bdi dir="ltr">16:00</bdi> The session starts', rh1_p: 'The screen goes blank by itself. No time in sight, not for you and not for your client.',
+      rh2_t: '40 quiet minutes', rh2_p: 'Time passes without glances at the clock. Your attention stays in the room.',
+      rh3_t: '<bdi dir="ltr">16:40</bdi> The time appears', rh3_p: 'Until the end of the session you can see the time, so you end on time. At 17:00 the screen goes blank again for the next session.',
+      rh_foot: '<b>The minutes are flexible:</b> sessions can start at :30, or the time can appear after 45 minutes. The clock arrives ready, and <a href="#how">changing it takes 30 seconds</a>.',
       prob_title: 'A glance at the clock is never silent',
       prob_sub: 'Every therapist knows it: you need to know the time, but you don’t want time to enter the room.',
       prob1_t: 'Attuned to the moment, not the clock', prob1_p: 'We don’t want to be attending to time all session. We want to be attuned to the present moment, to what is happening in the room now. When the clock stops pulling at your attention, there is more room to listen, and it shows in your therapeutic response.',
@@ -777,7 +852,7 @@
       how_sub: 'The session start time and how long the screen stays blank are changed through a simple website. The setting is saved in the clock, so you only do it once.',
       b1_t: 'Takes 30 seconds', b1_p: 'Open, connect, choose. Done.',
       b2_t: 'No app', b2_p: 'Nothing to download or install. Just Google Chrome.',
-      b3_t: 'Computer or phone', b3_p: 'Windows, Mac or Android. Not supported on iPhone yet.',
+      b3_t: 'Computer or phone', b3_p: 'Windows, Mac or Android. Only have an iPhone? The clock arrives ready, and you set the start minute with its button.',
       sw_label: 'Time:',
       ph_title: 'Session clock', ph_connect: 'Connect to clock', ph_ok: 'Connected ✓',
       ph_q1: 'What minute do sessions start?', ph_q2: 'Minutes to keep the screen blank?',
@@ -806,9 +881,10 @@
       inc1: 'Clock set up and ready', inc2: 'Battery installed', inc3: 'Short instruction card', inc4: 'Setup help on WhatsApp',
       price_multi: 'Need several clocks for a shared clinic? Write to us for a quote.',
       faq_title: 'Questions',
+      q0: 'Do I need to press anything each session?', a0: 'No. The clock works by itself, every hour: at the minute your sessions start (for example on the hour) the screen goes blank, and after 40 minutes the time appears until the session ends. All day, with nothing to press.',
       q1: 'Can clients see the clock?', a1: 'Place it wherever suits you, even facing your clients. Most of the time the screen is blank, so there is no time to watch.',
       q2: 'Compatible devices', a2: 'The clock itself needs no device: it arrives ready, and you set the start minute with the button. To change other settings, use Chrome or Edge on a computer (Windows or Mac) or an Android phone, with no app to download. iPhone is not supported yet.',
-      q3: 'What if my session times change?', a3: 'Give the button a long press as the session starts, and from then on the clock counts from that minute. That’s it.',
+      q3: 'What if my session times change?', a3: 'The clock counts from a fixed minute every hour. If your sessions start at, say, :30, hold the button for 5 seconds once, at the start of a session, and from then on every session is counted from that minute. You can also pick the minute on the settings page.',
       q4: 'Do I need to adjust it for daylight saving time?', a4: 'No. The clock is already synced with clock changes and needs no ongoing maintenance.',
       q5: 'What happens when I change the battery?', a5: 'The battery lasts at least three years. When you change it, your settings are kept. Set the time again with a quick connection from your phone or computer, or message us and we’ll help.',
       q6: 'Can I change how long the screen stays blank?', a6: 'Yes, from 30 to 50 minutes. You can also show the time all the time, for days when it serves as a regular clock.',
@@ -842,7 +918,7 @@
   const digits = document.getElementById('digits');
   const fill = document.getElementById('fill');
   const narration = document.getElementById('narration');
-  let minute = 0, shown = true, stage = 'nar_start';
+  let minute = 0, shown = true, stage = 'nar_start', nextSession = false;
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -850,9 +926,11 @@
     const h = minute >= 60 ? START_H + 1 : START_H;
     digits.textContent = h + ':' + String(minute % 60).padStart(2, '0');
     digits.classList.toggle('on', shown);
-    fill.style.width = (Math.max(0, 60 - minute) / 60 * 100) + '%';
-    fill.classList.toggle('end', minute >= SHOW_FROM);
-    document.getElementById('demoMin').textContent = T[lang].demo_min.replace('{m}', Math.min(minute, 60));
+    fill.style.width = nextSession ? '100%' : (Math.max(0, 60 - minute) / 60 * 100) + '%';
+    fill.classList.toggle('end', !nextSession && minute >= SHOW_FROM);
+    document.getElementById('demoMin').textContent = nextSession
+      ? T[lang].demo_next
+      : T[lang].demo_min.replace('{m}', Math.min(minute, 60));
     document.getElementById('demoState').textContent = shown ? T[lang].demo_on : T[lang].demo_blank;
     narration.innerHTML = T[lang][stage];
   }
@@ -872,14 +950,15 @@
 
   async function run() {
     for (;;) {
-      minute = 0; shown = true; await say('nar_start'); renderDemo();
+      minute = 0; shown = true; nextSession = false; await say('nar_start'); renderDemo();
       await sleep(reduce ? 3000 : 1800);
       shown = false; renderDemo();
       await sleep(reduce ? 2500 : 1300);
       if (reduce) {
         minute = 25; renderDemo(); await sleep(2500);
         minute = SHOW_FROM; shown = true; await say('nar_on'); await sleep(4500);
-        minute = 60; shown = false; await say('nar_end'); await sleep(4500);
+        minute = 60; shown = false; nextSession = true; await say('nar_repeat'); await sleep(4500);
+        nextSession = false; await say('nar_end'); await sleep(4500);
         continue;
       }
       for (minute = 1; minute < 60; minute++) {
@@ -887,8 +966,10 @@
         renderDemo();
         await sleep(stepDelay(minute));
       }
-      minute = 60; shown = false; renderDemo();
-      await sleep(400);
+      minute = 60; shown = false; nextSession = true; renderDemo();
+      await sleep(300);
+      await say('nar_repeat');
+      await sleep(3800);
       await say('nar_end');
       await sleep(4200);
     }
